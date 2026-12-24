@@ -1,0 +1,58 @@
+{
+  "titulo": "Variáveis",
+  "conclusao": "Você já sabe criar variáveis, permitir que mudem e reaproveitar nomes.",
+  "introducao": [
+    {
+      "titulo": "Criar uma variável",
+      "texto": "Use `let` para dar nome a um valor. Para mostrar o valor na tela, escreva o nome entre chaves dentro de `println!`.",
+      "codigo": "fn main() {\n    let idade = 30;\n    println!(\"{idade}\"); // mostra 30\n}"
+    },
+    {
+      "titulo": "Permitir que o valor mude",
+      "texto": "Em Rust, uma variável **não muda de valor** por padrão. Se ela precisa mudar, diga isso com `mut`.",
+      "codigo": "fn main() {\n    let mut nivel = 1;\n    nivel = 2;\n    println!(\"{nivel}\"); // mostra 2\n}"
+    },
+    {
+      "titulo": "Reaproveitar um nome",
+      "texto": "Um novo `let` com o mesmo nome cria **outra variável**, que encobre a anterior. Isso se chama shadowing, e a nova pode até ter outro tipo. Se ela for criada dentro de um bloco `{ }`, só vale até o fim dele.",
+      "codigo": "fn main() {\n    let valor = \"dez\"; // texto\n    let valor = 10;    // número\n    println!(\"{valor}\"); // mostra 10\n}"
+    }
+  ],
+  "perguntas": [
+    {
+      "tipo": "multipla-escolha",
+      "enunciado": "Você precisa de um contador que começa em 0 e depois muda de valor. Qual declaração usar?",
+      "opcoes": [
+        "`let contador = 0;`",
+        "`let mut contador = 0;`",
+        "`mut contador = 0;`",
+        "`var contador = 0;`"
+      ],
+      "correta": 1,
+      "explicacao": "`let` cria a variável e `mut` permite que ela mude. Só com `let`, o valor fica fixo. `mut` não funciona sem `let`, e `var` não existe em Rust."
+    },
+    {
+      "tipo": "prever-saida",
+      "enunciado": "O que este programa mostra na tela?",
+      "codigo": "fn main() {\n    let x = 5;\n    let x = x + 1;\n    {\n        let x = x * 2;\n    }\n    println!(\"{x}\");\n}",
+      "resposta": "6",
+      "explicacao": "O segundo `let` cria um novo `x` com valor 6. O `x` de dentro das chaves vale 12, mas deixa de existir quando o bloco termina. No `println!`, vale de novo o `x` de fora: 6."
+    },
+    {
+      "tipo": "compila",
+      "enunciado": "Este programa compila?",
+      "codigo": "fn main() {\n    let pontos = 10;\n    println!(\"{pontos}\");\n    pontos = 20;\n    println!(\"{pontos}\");\n}",
+      "compila": false,
+      "erro": "E0384",
+      "explicacao": "`pontos` foi criada sem `mut`, então não pode receber um segundo valor. O compilador para com o erro **E0384**. Para corrigir, escreva `let mut pontos = 10;`."
+    },
+    {
+      "tipo": "lacuna",
+      "enunciado": "Complete para que `espacos` deixe de ser um texto e passe a guardar a quantidade de espaços.",
+      "codigo": "fn main() {\n    let espacos = \"   \";\n    ___ espacos = espacos.len();\n    println!(\"{espacos}\");\n}",
+      "respostas": ["let", "let mut"],
+      "saida": "3",
+      "explicacao": "Um novo `let` cria outra variável com o mesmo nome, e ela pode ter outro tipo: antes texto, agora número. Usar `mut` na primeira linha não resolveria, porque `mut` permite trocar o valor, mas não o tipo."
+    }
+  ]
+}

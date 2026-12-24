@@ -1,0 +1,44 @@
+{
+  "unidades": [
+    {
+      "titulo": "Variáveis e tipos",
+      "resumo": "Guardar valores, decidir quais podem mudar e conhecer os tipos básicos.",
+      "licoes": [{ "id": "variaveis", "titulo": "Variáveis" }]
+    },
+    {
+      "titulo": "Funções e decisões",
+      "resumo": "Organizar o código em funções e controlar o caminho com if, loop, while e for.",
+      "licoes": []
+    },
+    {
+      "titulo": "Posse e empréstimos",
+      "resumo": "Ownership e borrowing: como o Rust cuida da memória sem coletor de lixo.",
+      "licoes": []
+    },
+    {
+      "titulo": "Structs, enums e match",
+      "resumo": "Criar seus próprios tipos e tratar cada caso possível.",
+      "licoes": []
+    },
+    {
+      "titulo": "Coleções e iteradores",
+      "resumo": "Trabalhar com Vec, String e HashMap, e percorrer dados com closures.",
+      "licoes": []
+    },
+    {
+      "titulo": "Tratamento de erros",
+      "resumo": "Option, Result e o operador ? no lugar de exceções.",
+      "licoes": []
+    },
+    {
+      "titulo": "Genéricos, traits e lifetimes",
+      "resumo": "Escrever código que serve para vários tipos, com garantias do compilador.",
+      "licoes": []
+    },
+    {
+      "titulo": "Módulos, testes e projeto final",
+      "resumo": "Dividir o programa em partes, testar e montar um projeto completo com Cargo.",
+      "licoes": []
+    }
+  ]
+}
