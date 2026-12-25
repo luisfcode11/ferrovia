@@ -11,12 +11,22 @@
   <!-- Fica antes do CSS para a página já abrir com o tema certo. -->
   <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/estilo.css">
+  <!-- Baixa tudo em paralelo, em vez de descobrir um arquivo de cada vez. -->
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/inicio.js">
+  <link rel="modulepreload" href="js/mapa.js">
+  <link rel="modulepreload" href="js/licao.js">
+  <link rel="modulepreload" href="js/exercicios.js">
+  <link rel="modulepreload" href="js/visualizador.js">
+  <link rel="modulepreload" href="js/movimento.js">
+  <link rel="preload" href="dados/trilha.json" as="fetch" crossorigin>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="#/">Ferrovia</a>
+    <a class="link-mapa" href="#/mapa">Mapa</a>
     <button class="botao-tema" id="botao-tema" type="button">Tema: sistema</button>
   </header>
   <main id="conteudo" tabindex="-1">

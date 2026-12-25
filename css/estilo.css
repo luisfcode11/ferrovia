@@ -90,19 +90,21 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 /* ---------- Topo ---------- */
 .topo {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 1.25rem;
   max-width: 48rem;
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
 }
 .marca {
+  margin-right: auto;
   padding: 0.6rem 0;
   color: var(--texto);
   font-size: 1.25rem;
   font-weight: 800;
   text-decoration: none;
 }
+.link-mapa { padding: 0.6rem 0; }
 .botao-tema {
   min-height: 2.75rem;
   padding: 0.25rem 0.9rem;
@@ -112,6 +114,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   color: var(--texto);
   font: inherit;
   font-size: 1rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 .botao-tema:hover { background: var(--superficie); }
@@ -133,8 +136,33 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   cursor: pointer;
 }
 @media (hover: hover) { .botao:hover { text-decoration: underline; } }
-.botao.claro { background: var(--laranja); color: var(--sobre-laranja); }
+.botao:active { transform: translateY(1px); }
 .botao.secundario { border-color: var(--borda); background: none; color: var(--texto); }
+.botao[aria-disabled="true"] {
+  border: 2px dashed var(--borda);
+  background: none;
+  color: var(--texto-suave);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ---------- Tela inicial ---------- */
+.inicio { max-width: 48rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.inicio .abertura { max-width: 36rem; margin-bottom: 2rem; }
+.entrada {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--borda);
+  border-radius: 6px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.entrada strong { font-size: 1.5rem; line-height: 1.2; }
+.entrada.principal { border-color: var(--ferrugem); background: var(--ferrugem); color: var(--sobre-ferrugem); }
+.entrada:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.entrada .estado { color: var(--texto-suave); font-weight: 600; }
 
 /* ---------- Mapa ---------- */
 .mapa { max-width: 48rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
@@ -181,8 +209,11 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   background: var(--ferrugem);
   color: var(--sobre-ferrugem);
 }
-.aberta .botao { margin-top: 1rem; }
-.aberta .botao:focus-visible { outline-color: var(--sobre-ferrugem); }
+.licoes { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.licoes li { border-top: 1px solid rgb(255 255 255 / 0.35); }
+.licoes a { display: block; padding: 0.65rem 0.5rem; color: inherit; font-weight: 600; }
+.licoes a:hover, .licoes a:focus-visible { background: var(--laranja); color: var(--sobre-laranja); }
+.licoes a:focus-visible { outline-color: var(--sobre-ferrugem); outline-offset: 0; }
 
 @media (min-width: 40rem) {
   .estacao { gap: 2rem; padding-bottom: 4.75rem; }
@@ -191,11 +222,15 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 }
 
 /* ---------- Lição ---------- */
-.coluna { max-width: 42rem; margin: 0 auto; padding: 0.5rem 1.25rem 4rem; }
+.coluna { max-width: 48rem; margin: 0 auto; padding: 0.5rem 1.25rem 4rem; }
 .coluna > * + * { margin-top: 1.5rem; }
 .voltar { display: inline-block; padding: 0.5rem 0; }
-.explicacao > * + * { margin-top: 0.75rem; }
-.explicacao + .explicacao { margin-top: 2.5rem; }
+.coluna > p, .retorno p, .termos dd { max-width: 40rem; }
+.nome-etapa { color: var(--destaque); font-weight: 700; }
+.coluna > .nome-etapa + h1 { margin-top: 0.25rem; }
+.termos dl { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; }
+.termos dt { font-weight: 700; }
+.termos dd { margin: 0; }
 
 .codigo {
   padding: 1rem;
@@ -253,4 +288,152 @@ form > * + * { margin-top: 1.25rem; }
 .retorno > * + * { margin-top: 0.5rem; }
 .veredito { font-size: 1.25rem; font-weight: 800; }
 .certo .veredito { color: var(--certo); }
+.coluna > .retorno:empty { margin-top: 0; }
 .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Lista de instruções ou de código, com número de linha */
+.linhas {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-radius: 6px;
+  background: var(--superficie);
+  list-style: none;
+  counter-reset: linha;
+}
+.linhas li {
+  position: relative;
+  isolation: isolate;
+  padding: 0.3rem 0.75rem 0.3rem 2.75rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-increment: linha;
+}
+.linhas li::before {
+  content: counter(linha);
+  position: absolute;
+  left: 0;
+  width: 2rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+.linhas.mono { font: 1rem/1.45 "Overpass Mono", ui-monospace, monospace; }
+.linhas.mono li { padding-block: 0.15rem; }
+.linhas.sem-numero li { padding-left: 1rem; }
+.linhas.sem-numero li::before { content: none; }
+.linhas [aria-current]::before { color: inherit; font-weight: 700; }
+
+/* ---------- Visualizador ---------- */
+.falas { min-height: 5rem; }
+.contador { color: var(--texto-suave); font-size: 1rem; }
+/* Todas as falas ocupam o mesmo lugar: a altura é a da maior e nada pula entre os passos. */
+.pilha { display: grid; }
+.fala { grid-area: 1 / 1; visibility: hidden; }
+.fala.visivel { visibility: visible; }
+.fala p + p { max-width: 40rem; }
+.etapa { font-size: 1.25rem; font-weight: 700; }
+.palco { display: grid; gap: 1rem 1.5rem; margin-top: 1rem; }
+.palco section { min-width: 0; }
+.palco h2 { margin-bottom: 0.4rem; color: var(--texto-suave); font-size: 1rem; font-weight: 600; }
+.palco .tela { margin-bottom: 0; }
+.memoria { display: block; width: 100%; max-width: 24rem; overflow: visible; }
+.memoria + h2 { margin-top: 0.9rem; }
+.barra {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 5px solid var(--destaque);
+  background: color-mix(in srgb, var(--destaque) 22%, var(--superficie));
+}
+
+.caixa { fill: var(--fundo); stroke: var(--borda); stroke-width: 2; }
+.mudou .caixa { stroke: var(--destaque); stroke-width: 3.5; }
+.encoberta .caixa { stroke-dasharray: 5 5; }
+.recusada .caixa { stroke: var(--texto); stroke-width: 3.5; }
+.memoria text { fill: var(--texto); font-family: "Overpass", system-ui, sans-serif; }
+.memoria .nome { font-size: 14px; font-weight: 700; }
+.memoria .selo { font-size: 13px; fill: var(--texto-suave); }
+.recusada .selo { fill: var(--texto); font-weight: 700; }
+.memoria .valor { font-size: 17px; font-weight: 600; }
+.memoria .valor.vazio, .encoberta text { fill: var(--texto-suave); font-weight: 400; }
+.cadeado path { fill: none; stroke: var(--texto-suave); stroke-width: 2.5; }
+.cadeado rect { fill: var(--texto-suave); }
+.seta path { fill: none; stroke: var(--destaque); stroke-width: 2.5; }
+.seta .ponta { fill: var(--destaque); stroke: none; }
+
+.tela, .terminal {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: #1f1e1d;
+  color: #f3f1ea;
+  font: 1rem/1.6 "Overpass Mono", ui-monospace, monospace;
+  white-space: pre-wrap;
+}
+:root[data-tema="escuro"] :is(.tela, .terminal) { background: #000; }
+
+.controles {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0;
+  background: var(--fundo);
+}
+.controles .botao { flex: 1; padding-inline: 0.5rem; }
+.dica-teclado { display: none; color: var(--texto-suave); font-size: 1rem; }
+@media (hover: hover) and (min-width: 48rem) { .dica-teclado { display: block; } }
+@media (min-width: 48rem) {
+  .palco { grid-template-columns: 1.1fr 1fr; }
+  .controles { position: static; }
+  .controles .botao { flex: 0 1 9rem; }
+}
+@media (max-width: 26rem) {
+  .linhas.mono { font-size: 0.875rem; }
+  .linhas li { padding-left: 2.25rem; }
+  .linhas li::before { width: 1.5rem; }
+  .topo { gap: 0.75rem; }
+  .botao-tema { padding-inline: 0.6rem; }
+}
+
+/* ---------- Ordenar e terminal ---------- */
+.ordenar { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; counter-reset: linha; }
+.ordenar li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  border: 2px solid var(--borda);
+  border-radius: 6px;
+  background: var(--fundo);
+  counter-increment: linha;
+}
+.ordenar li::before { content: counter(linha) "."; font-weight: 700; }
+.ordenar span { flex: 1; }
+.mover {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+.mover[aria-disabled="true"], .mover:disabled { opacity: 0.4; cursor: default; }
+.entrada-terminal { display: flex; align-items: center; gap: 0.6rem; }
+.entrada-terminal .campo {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border-color: #827d73;
+  background: transparent;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+.entrada-terminal .campo::placeholder { color: #b9b5aa; opacity: 1; }
+.terminal .campo:focus-visible { outline-color: #d97757; }
+
+/* Sem ligaduras: em código, --> e != devem aparecer como são digitados.
+   Fica no fim porque o atalho "font" das regras acima desfaz esta configuração. */
+code, pre, .linhas.mono, .campo, .codigo .campo, .tela, .terminal { font-variant-ligatures: none; }

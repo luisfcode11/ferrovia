@@ -1,0 +1,215 @@
+{
+  "titulo": "O que é um compilador",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Alguém precisa traduzir",
+      "texto": [
+        "Você escreve uma carta em português para uma pessoa que só lê japonês. Alguém traduz a carta inteira antes de ela ser entregue. Se uma frase não faz sentido, quem traduz devolve a carta e aponta o problema.",
+        "Com programas é parecido. O processador só entende números. Você escreve em uma linguagem feita para pessoas, como o Rust, e o compilador traduz."
+      ],
+      "termos": [
+        {
+          "nome": "Linguagem de programação",
+          "significado": "um jeito de escrever instruções com regras exatas. Rust é uma delas."
+        },
+        {"nome": "Código", "significado": "o texto que você escreve nessa linguagem."},
+        {"nome": "Compilador", "significado": "o programa que confere o seu código e o traduz para o processador."},
+        {
+          "nome": "Compilar",
+          "significado": "passar o código pelo compilador. O resultado é um programa pronto para executar."
+        }
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Do texto ao programa",
+      "cena": {
+        "tituloMemoria": "O caminho do código",
+        "tituloLinhas": "O que acontece",
+        "linhas": [
+          "Você escreve o código em Rust.",
+          "O compilador confere o código.",
+          "O compilador traduz o código.",
+          "Você executa o programa pronto."
+        ],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "Ainda não existe código nem programa.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": ""},
+              {"id": "comp", "nome": "Compilador", "valor": ""},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ],
+            "tela": []
+          },
+          {
+            "etapa": "Escrever",
+            "linha": 1,
+            "texto": "O código é só um texto. Nada acontece na tela ainda.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "mostre “Bom dia”"},
+              {"id": "comp", "nome": "Compilador", "valor": ""},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Conferir",
+            "linha": 2,
+            "texto": "O compilador lê o texto inteiro e verifica se ele segue as regras do Rust.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "mostre “Bom dia”"},
+              {"id": "comp", "nome": "Compilador", "valor": "tudo certo", "de": "texto"},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Traduzir",
+            "linha": 3,
+            "texto": "Como está tudo certo, ele cria um programa que o processador entende. O seu texto continua igual.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "mostre “Bom dia”"},
+              {"id": "comp", "nome": "Compilador", "valor": "tudo certo"},
+              {"id": "prog", "nome": "Programa pronto", "valor": "pronto para executar", "de": "comp"}
+            ]
+          },
+          {
+            "etapa": "Executar",
+            "linha": 4,
+            "texto": "Só agora as instruções são seguidas e a mensagem aparece.",
+            "tela": ["Bom dia"]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Neste código de faz de conta, a palavra “Mostre” está errada na linha 3. Você pede para compilar. O que acontece?",
+        "linhas": ["Mostre “Um”.", "Mostre “Dois”.", "Mostr “Três”."],
+        "opcoes": [
+          {
+            "texto": "Aparecem “Um” e “Dois”, e depois o programa para",
+            "porque": "Para isso, o programa precisaria existir. Conferir vem antes de executar."
+          },
+          {
+            "texto": "Aparecem os três, porque o compilador conserta a palavra",
+            "porque": "O compilador pode sugerir um conserto, mas quem muda o código é você."
+          },
+          {"texto": "Nenhum aparece: o compilador aponta o erro"}
+        ],
+        "correta": 2,
+        "explicacao": "O compilador confere tudo antes. Com um erro em qualquer linha, ele não cria o programa, e sem programa não há o que executar."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "tituloMemoria": "O caminho do código",
+        "tituloLinhas": "Seu código (faz de conta)",
+        "linhas": ["Mostre “Um”.", "Mostre “Dois”.", "Mostr “Três”."],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "O código está escrito. O compilador vai ler linha por linha. Ler não é executar.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "3 linhas"},
+              {"id": "comp", "nome": "Compilador", "valor": ""},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ],
+            "tela": []
+          },
+          {
+            "etapa": "Conferir a linha 1",
+            "linha": 1,
+            "texto": "Está certa. O compilador segue em frente, mas nada aparece na tela.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "3 linhas"},
+              {"id": "comp", "nome": "Compilador", "valor": "linha 1 certa"},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Conferir a linha 2",
+            "linha": 2,
+            "texto": "Também está certa.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "3 linhas"},
+              {"id": "comp", "nome": "Compilador", "valor": "linha 2 certa"},
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Achar o erro",
+            "linha": 3,
+            "texto": "O compilador não conhece “Mostr”. Ele anota onde está o problema.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "3 linhas"},
+              {
+                "id": "comp",
+                "nome": "Compilador",
+                "valor": "erro na linha 3",
+                "estado": "recusada",
+                "selo": "não aceitou"
+              },
+              {"id": "prog", "nome": "Programa pronto", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Parar",
+            "texto": "O programa não é criado. A tela continua vazia: nem “Um” apareceu.",
+            "itens": [
+              {"id": "texto", "nome": "Seu texto", "valor": "3 linhas"},
+              {
+                "id": "comp",
+                "nome": "Compilador",
+                "valor": "erro na linha 3",
+                "estado": "recusada",
+                "selo": "não aceitou"
+              },
+              {"id": "prog", "nome": "Programa pronto", "valor": "", "selo": "não foi criado"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "O programa da loja compilou sem erros, mas soma o desconto em vez de subtrair. Como isso é possível?",
+        "opcoes": [
+          {"texto": "O compilador confere as regras da linguagem, não a sua intenção"},
+          {
+            "texto": "O compilador falhou",
+            "porque": "Somar é uma instrução válida. O compilador não tem como saber que a loja queria subtrair."
+          },
+          {
+            "texto": "O programa mudou depois de pronto",
+            "porque": "O programa pronto não muda sozinho. Ele faz o que o código mandou."
+          }
+        ],
+        "correta": 0,
+        "explicacao": "Um código pode estar bem escrito e mandar fazer a coisa errada. Por isso, além de compilar, é preciso testar o resultado."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "ordenar",
+        "enunciado": "Você corrigiu uma palavra no código, mas a tela ainda mostra a antiga. Ponha em ordem o que falta fazer.",
+        "itens": ["Executar o programa novo.", "Salvar o código corrigido.", "Compilar o código."],
+        "ordens": [[1, 2, 0]],
+        "seErrar": "O compilador lê o que está salvo, e só dá para executar o programa novo depois que ele existe.",
+        "explicacao": "O programa antigo não sabe que o texto mudou. É preciso salvar, compilar de novo e só então executar."
+      }
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "O compilador confere todo o seu código e, se estiver certo, o traduz em um programa que o computador executa."
+    }
+  ]
+}

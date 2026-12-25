@@ -1,0 +1,181 @@
+{
+  "titulo": "Reaproveitar um nome",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Um bilhete por cima do outro",
+      "texto": [
+        "Na geladeira há um bilhete: “jantar às 19h”. Você cola outro por cima: “jantar às 20h”. Quem olha só vê o de cima, mas o de baixo continua lá. Se o de cima cair, o antigo reaparece.",
+        "Em Rust, você pode criar uma variável nova com o nome de uma que já existe. A nova encobre a antiga."
+      ],
+      "termos": [
+        {
+          "nome": "Sombreamento",
+          "significado": "criar uma variável nova com o mesmo nome de outra. Em inglês, shadowing."
+        },
+        {
+          "nome": "Tipo",
+          "significado": "o gênero de um valor. Um texto, como `\"dez\"`, e um número, como `10`, têm tipos diferentes. Textos ficam entre aspas."
+        },
+        {
+          "nome": "Bloco",
+          "significado": "um trecho entre chaves `{ }`. As variáveis criadas dentro dele deixam de valer quando ele acaba."
+        },
+        {"nome": "`//`", "significado": "começa um comentário: uma anotação para pessoas, que o compilador ignora."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Do texto para o número, com o mesmo nome",
+      "cena": {
+        "codigo": true,
+        "rust": {"compila": true},
+        "linhas": [
+          "fn main() {",
+          "    let valor = \"dez\"; // texto",
+          "    let valor = 10; // número",
+          "    println!(\"{valor}\");",
+          "}"
+        ],
+        "passos": [
+          {"etapa": "Começar", "linha": 1, "texto": "O programa começa em `main`.", "itens": [], "tela": []},
+          {
+            "etapa": "Criar a primeira",
+            "linha": 2,
+            "texto": "A variável `valor` guarda o texto `\"dez\"`. Ela é fixa.",
+            "itens": [{"id": "v1", "nome": "valor", "valor": "\"dez\"", "selo": "fixa", "cadeado": true}]
+          },
+          {
+            "etapa": "Encobrir com outra",
+            "linha": 3,
+            "texto": "Há um novo `let`, então surge outra variável `valor`. O cadeado da antiga não foi violado: ela só ficou encoberta.",
+            "itens": [
+              {"id": "v2", "nome": "valor", "valor": "10", "selo": "fixa", "cadeado": true},
+              {"id": "v1", "nome": "valor", "valor": "\"dez\"", "estado": "encoberta", "selo": "encoberta"}
+            ]
+          },
+          {
+            "etapa": "Mostrar o valor",
+            "linha": 4,
+            "texto": "O nome `valor` agora se refere à variável de cima. A tela mostra 10.",
+            "tela": ["10"]
+          },
+          {"etapa": "Terminar", "linha": 5, "texto": "O programa acaba.", "itens": []}
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "prever-saida",
+        "enunciado": "O que este programa mostra na tela? O sinal `*` é “vezes”.",
+        "codigo": "fn main() {\n    let x = 5;\n    let x = x + 1;\n    {\n        let x = x * 2;\n    }\n    println!(\"{x}\");\n}",
+        "resposta": "6",
+        "errosComuns": {
+          "12": "12 é o `x` criado dentro do bloco. Ele deixa de valer na chave `}` da linha 6, antes do `println!`.",
+          "5": "5 é o primeiro `x`. A linha 3 criou outro por cima dele, com 5 + 1."
+        },
+        "seErrar": "Siga linha por linha e anote qual `x` está por cima em cada momento.",
+        "explicacao": "O segundo `let` cria um `x` com valor 6. O `x` de dentro das chaves vale 12, mas deixa de valer quando o bloco termina. No `println!`, vale de novo o `x` de fora: 6."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "codigo": true,
+        "rust": {"compila": true},
+        "linhas": [
+          "fn main() {",
+          "    let x = 5;",
+          "    let x = x + 1;",
+          "    {",
+          "        let x = x * 2;",
+          "    }",
+          "    println!(\"{x}\");",
+          "}"
+        ],
+        "passos": [
+          {"etapa": "Começar", "linha": 1, "texto": "Ainda não há variáveis.", "itens": [], "tela": []},
+          {
+            "etapa": "Criar o primeiro x",
+            "linha": 2,
+            "texto": "`x` vale 5.",
+            "itens": [{"id": "x1", "nome": "x", "valor": "5", "selo": "fixa", "cadeado": true}]
+          },
+          {
+            "etapa": "Encobrir o primeiro",
+            "linha": 3,
+            "texto": "A conta usa o `x` que está visível: 5 + 1. O resultado fica em um `x` novo.",
+            "itens": [
+              {"id": "x2", "nome": "x", "valor": "6", "selo": "fixa", "cadeado": true},
+              {"id": "x1", "nome": "x", "valor": "5", "estado": "encoberta", "selo": "encoberta"}
+            ]
+          },
+          {
+            "etapa": "Abrir um bloco",
+            "linha": 4,
+            "texto": "A chave `{` abre um bloco. O que nascer aqui dentro só vale até a chave `}`."
+          },
+          {
+            "etapa": "Encobrir de novo",
+            "linha": 5,
+            "texto": "6 vezes 2 dá 12. Este terceiro `x` pertence ao bloco.",
+            "itens": [
+              {"id": "x3", "nome": "x", "valor": "12", "selo": "fixa", "cadeado": true},
+              {"id": "x2", "nome": "x", "valor": "6", "estado": "encoberta", "selo": "encoberta"},
+              {"id": "x1", "nome": "x", "valor": "5", "estado": "encoberta", "selo": "encoberta"}
+            ]
+          },
+          {
+            "etapa": "Fechar o bloco",
+            "linha": 6,
+            "texto": "O bloco acabou, e o `x` de 12 some com ele. O `x` de 6 volta a ser o visível, sem ter mudado.",
+            "itens": [
+              {"id": "x2", "nome": "x", "valor": "6", "selo": "fixa", "cadeado": true},
+              {"id": "x1", "nome": "x", "valor": "5", "estado": "encoberta", "selo": "encoberta"}
+            ]
+          },
+          {"etapa": "Mostrar o valor", "linha": 7, "texto": "`println!` lê o `x` visível: 6.", "tela": ["6"]}
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Qual é a diferença entre mudar uma variável `mut` e escrever um novo `let` com o mesmo nome?",
+        "opcoes": [
+          {
+            "texto": "Nenhuma: os dois trocam o valor",
+            "porque": "O resultado na tela pode ser igual, mas só o novo `let` cria outra variável. Por isso ele aceita até outro tipo."
+          },
+          {"texto": "Mudar usa a mesma variável; um novo `let` cria outra"},
+          {
+            "texto": "O novo `let` apaga a variável antiga",
+            "porque": "A antiga fica encoberta. No programa anterior, o `x` de 6 reapareceu quando o bloco acabou."
+          }
+        ],
+        "correta": 1,
+        "explicacao": "Com `mut`, há uma variável só e o valor dela muda. Com um novo `let`, há duas variáveis, e a mais nova encobre a outra."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "lacuna",
+        "enunciado": "Complete para que `espacos` deixe de ser um texto e passe a guardar a quantidade de espaços. O `.len()` mede o tamanho do texto.",
+        "codigo": "fn main() {\n    let espacos = \"   \";\n    ___ espacos = espacos.len();\n    println!(\"{espacos}\");\n}",
+        "respostas": ["let", "let mut"],
+        "saida": "3",
+        "errosComuns": {"mut": "`mut` sozinho não cria uma variável. Falta a palavra que cria."},
+        "seErrar": "Você precisa de uma variável nova com o mesmo nome. Que palavra cria variáveis?",
+        "explicacao": "Um novo `let` cria outra variável com o mesmo nome, e ela pode ter outro tipo: antes texto, agora número. Usar `mut` na primeira linha não resolveria, porque `mut` permite trocar o valor, mas não o tipo."
+      }
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Um novo `let` com o mesmo nome cria outra variável, que encobre a antiga enquanto existir."
+    }
+  ]
+}

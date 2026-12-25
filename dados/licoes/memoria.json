@@ -1,0 +1,156 @@
+{
+  "titulo": "Como a memória guarda valores",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Onde fica o placar do jogo?",
+      "texto": [
+        "No aplicativo de futebol, o placar mostra 0. Sai um gol e ele passa a mostrar 1. Para isso, o programa precisa guardar o número em algum lugar e trocar esse número na hora certa.",
+        "Esse lugar é a memória. Imagine uma fileira de gavetas, cada uma com uma etiqueta na frente e um valor dentro."
+      ],
+      "termos": [
+        {"nome": "Valor", "significado": "o dado que está guardado, como o número 0."},
+        {
+          "nome": "Gaveta",
+          "significado": "nossa comparação para um lugar na memória que tem nome. A memória de verdade é uma fila enorme de posições numeradas, não um móvel."
+        },
+        {"nome": "Etiqueta", "significado": "o nome da gaveta. O programa usa esse nome para achar o valor."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Acompanhe o placar mudando",
+      "cena": {
+        "linhas": [
+          "Crie a gaveta gols e guarde 0.",
+          "Mostre o que está em gols.",
+          "Troque o valor de gols por 1.",
+          "Mostre o que está em gols."
+        ],
+        "passos": [
+          {"etapa": "Antes de começar", "texto": "O programa ainda não criou nenhuma gaveta.", "itens": [], "tela": []},
+          {
+            "etapa": "Criar a gaveta",
+            "linha": 1,
+            "texto": "Surge uma gaveta com a etiqueta gols e o valor 0 dentro.",
+            "itens": [{"id": "gols", "nome": "gols", "valor": "0"}]
+          },
+          {
+            "etapa": "Mostrar o valor",
+            "linha": 2,
+            "texto": "O programa lê a gaveta e escreve 0 na tela. O valor continua guardado.",
+            "tela": ["0"]
+          },
+          {
+            "etapa": "Trocar o valor",
+            "linha": 3,
+            "texto": "O 0 sai e o 1 entra. A gaveta guarda um valor por vez e não se lembra do antigo.",
+            "itens": [{"id": "gols", "nome": "gols", "valor": "1"}]
+          },
+          {
+            "etapa": "Mostrar de novo",
+            "linha": 4,
+            "texto": "Agora a mesma instrução escreve 1. O 0 de cima já estava na tela e continua lá.",
+            "tela": ["0", "1"]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "prever-saida",
+        "enunciado": "Agora são duas gavetas. O que aparece na tela?",
+        "linhas": [
+          "Crie a gaveta preco e guarde 5.",
+          "Crie a gaveta copia com o valor que está em preco.",
+          "Troque o valor de preco por 8.",
+          "Mostre o que está em copia."
+        ],
+        "rotulo": "Vai aparecer o número:",
+        "resposta": "5",
+        "errosComuns": {"8": "8 é o novo valor de preco. A gaveta copia recebeu o valor antes da troca, e nada mexeu nela depois."},
+        "seErrar": "Anote as duas gavetas em um papel e siga uma instrução de cada vez.",
+        "explicacao": "A gaveta copia recebeu o 5 que estava em preco naquele momento. As duas não ficam ligadas: trocar uma não muda a outra."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "linhas": [
+          "Crie a gaveta preco e guarde 5.",
+          "Crie a gaveta copia com o valor que está em preco.",
+          "Troque o valor de preco por 8.",
+          "Mostre o que está em copia."
+        ],
+        "passos": [
+          {"etapa": "Antes de começar", "texto": "Nenhuma gaveta ainda.", "itens": [], "tela": []},
+          {
+            "etapa": "Criar a primeira",
+            "linha": 1,
+            "texto": "A gaveta preco guarda 5.",
+            "itens": [{"id": "preco", "nome": "preco", "valor": "5"}]
+          },
+          {
+            "etapa": "Copiar o valor",
+            "linha": 2,
+            "texto": "O programa lê o 5 em preco e guarda outro 5 em copia.",
+            "itens": [
+              {"id": "preco", "nome": "preco", "valor": "5"},
+              {"id": "copia", "nome": "copia", "valor": "5", "de": "preco"}
+            ]
+          },
+          {
+            "etapa": "Trocar a primeira",
+            "linha": 3,
+            "texto": "Só preco muda. A instrução não fala de copia.",
+            "itens": [{"id": "preco", "nome": "preco", "valor": "8"}, {"id": "copia", "nome": "copia", "valor": "5"}]
+          },
+          {"etapa": "Mostrar a cópia", "linha": 4, "texto": "A gaveta copia ainda guarda 5.", "tela": ["5"]}
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Uma gaveta guardava 1. O programa trocou o valor por 2. O que há nela agora?",
+        "opcoes": [
+          {"texto": "1 e 2", "porque": "A gaveta guarda um valor por vez. Quando o 2 entrou, o 1 saiu."},
+          {"texto": "3", "porque": "Trocar não é somar. Para somar, o programa precisaria de uma instrução de soma."},
+          {"texto": "Só o 2"}
+        ],
+        "correta": 2,
+        "explicacao": "Trocar põe o valor novo no lugar do antigo. Se o programa ainda precisar do 1, deve guardar o 1 em outra gaveta antes."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Que mudança faz este programa mostrar 8?",
+        "linhas": [
+          "Crie a gaveta preco e guarde 5.",
+          "Crie a gaveta copia com o valor que está em preco.",
+          "Troque o valor de preco por 8.",
+          "Mostre o que está em copia."
+        ],
+        "opcoes": [
+          {"texto": "Trocar a 4 por “Mostre o que está em preco”"},
+          {
+            "texto": "Trocar a 1 por “Crie a gaveta preco e guarde 1”",
+            "porque": "A gaveta copia receberia 1, e a tela mostraria 1."
+          },
+          {"texto": "Apagar a instrução 3", "porque": "Sem ela, preco continuaria com 5. Nenhuma gaveta teria 8."}
+        ],
+        "correta": 0,
+        "explicacao": "No fim do programa, o 8 está em preco. Basta mostrar a gaveta certa. Copiar depois da troca também funcionaria."
+      }
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "A memória guarda valores em lugares com nome, e um valor novo toma o lugar do antigo."
+    }
+  ]
+}

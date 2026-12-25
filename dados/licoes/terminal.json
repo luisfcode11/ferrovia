@@ -1,0 +1,165 @@
+{
+  "titulo": "Conversar com o computador pelo terminal",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Um chat em que você dá ordens",
+      "texto": [
+        "No celular, você toca em ícones. No terminal, você escreve uma ordem, aperta Enter e lê a resposta, como em um chat. Quem programa usa o terminal para pedir coisas como “compile este arquivo”.",
+        "Aqui o terminal é uma simulação. Você não precisa instalar nada, e nada muda no seu aparelho."
+      ],
+      "termos": [
+        {"nome": "Terminal", "significado": "uma janela em que você dá ordens ao computador por escrito."},
+        {"nome": "Comando", "significado": "cada ordem que você escreve no terminal."},
+        {
+          "nome": "Arquivo",
+          "significado": "um documento guardado no computador, com um nome. Código em Rust fica em arquivos que terminam em `.rs`."
+        },
+        {"nome": "Pasta", "significado": "o lugar onde os arquivos ficam organizados."},
+        {"nome": "Editor", "significado": "o programa em que você escreve o código, parecido com um bloco de notas."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Dois comandos e suas respostas",
+      "texto": "O sinal `$` só marca o começo da linha. Você não digita esse sinal.",
+      "cena": {
+        "codigo": true,
+        "tituloLinhas": "Você digita",
+        "tituloMemoria": "No computador",
+        "tituloTela": "O terminal responde",
+        "linhas": ["$ ls", "$ ./ola"],
+        "terminalReal": {"arquivos": {"ola.rs": "fn main() {\n    println!(\"Olá!\");\n}\n"}, "antes": ["rustc ola.rs"]},
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "A pasta já tem dois arquivos: `ola.rs`, que é o código, e `ola`, que é o programa pronto.",
+            "itens": [{"id": "pasta", "nome": "Arquivos na pasta", "valor": "ola e ola.rs"}],
+            "tela": []
+          },
+          {
+            "etapa": "Listar os arquivos",
+            "linha": 1,
+            "texto": "`ls` vem de “list”, listar. O terminal responde com os nomes dos arquivos da pasta.",
+            "tela": ["ola  ola.rs"]
+          },
+          {
+            "etapa": "Executar o programa",
+            "linha": 2,
+            "texto": "`./` quer dizer “nesta pasta”. Então `./ola` executa o programa `ola` que está aqui, e ele escreve a mensagem.",
+            "tela": ["ola  ola.rs", "Olá!"]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "`rustc` é o compilador do Rust. Você digita `rustc ola.rs` e o código não tem nenhum erro. O que o terminal responde?",
+        "opcoes": [
+          {"texto": "Olá!", "porque": "Essa mensagem vem do programa. `rustc` só cria o programa, não executa."},
+          {"texto": "Nada"},
+          {
+            "texto": "Compilado com sucesso!",
+            "porque": "Seria simpático, mas o `rustc` não comemora. Ele só escreve quando tem algo a avisar."
+          }
+        ],
+        "correta": 1,
+        "explicacao": "No terminal, silêncio costuma ser boa notícia. O `rustc` fez o trabalho e não tinha problema para contar."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "codigo": true,
+        "tituloLinhas": "Você digita",
+        "tituloMemoria": "No computador",
+        "tituloTela": "O terminal responde",
+        "linhas": ["$ rustc ola.rs", "$ ls", "$ ./ola"],
+        "terminalReal": {"arquivos": {"ola.rs": "fn main() {\n    println!(\"Olá!\");\n}\n"}},
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "A pasta só tem o código.",
+            "itens": [{"id": "pasta", "nome": "Arquivos na pasta", "valor": "ola.rs"}],
+            "tela": []
+          },
+          {
+            "etapa": "Compilar",
+            "linha": 1,
+            "texto": "O terminal não responde nada, mas olhe a pasta: surgiu o programa `ola`.",
+            "itens": [{"id": "pasta", "nome": "Arquivos na pasta", "valor": "ola e ola.rs"}]
+          },
+          {
+            "etapa": "Conferir",
+            "linha": 2,
+            "texto": "`ls` confirma que agora existem os dois arquivos.",
+            "tela": ["ola  ola.rs"]
+          },
+          {
+            "etapa": "Executar",
+            "linha": 3,
+            "texto": "A mensagem só aparece quando você executa o programa.",
+            "tela": ["ola  ola.rs", "Olá!"]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Qual é a diferença entre `bolo.rs` e `bolo`?",
+        "opcoes": [
+          {
+            "texto": "São o mesmo arquivo com dois nomes",
+            "porque": "São dois arquivos. Você escreve um, e o compilador cria o outro."
+          },
+          {
+            "texto": "`bolo.rs` é o programa pronto e `bolo` é o código",
+            "porque": "É o contrário: o final `.rs` marca o código em Rust."
+          },
+          {"texto": "`bolo.rs` é o código e `bolo` é o programa pronto"}
+        ],
+        "correta": 2,
+        "explicacao": "Você escreve e muda o `bolo.rs`. O `rustc` lê esse arquivo e cria o `bolo`. No Windows, o programa pronto se chama `bolo.exe`."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "terminal",
+        "enunciado": "Agora é com você: a pasta tem o arquivo `bolo.rs`. Compile e execute o programa.",
+        "arquivos": {"bolo.rs": "fn main() {\n    println!(\"Bolo pronto!\");\n}\n"},
+        "comandos": [
+          {
+            "digite": "ls",
+            "se": "compilado",
+            "responde": "bolo  bolo.rs",
+            "dica": "O programa `bolo` já existe. Falta executar."
+          },
+          {"digite": "ls", "responde": "bolo.rs", "dica": "Só há o código. Primeiro, compile."},
+          {
+            "digite": "rustc bolo.rs",
+            "responde": "",
+            "marca": "compilado",
+            "dica": "Silêncio: deu certo. Agora execute o programa que foi criado."
+          },
+          {"digite": "./bolo", "se": "compilado", "responde": "Bolo pronto!", "conclui": true},
+          {
+            "digite": "./bolo",
+            "responde": "bash: ./bolo: No such file or directory",
+            "dica": "O terminal avisou que esse arquivo não existe. O programa precisa ser compilado antes."
+          }
+        ],
+        "desconhecido": "Este terminal simulado só conhece `ls`, `rustc bolo.rs` e `./bolo`. Confira cada letra, ponto e espaço.",
+        "correta": "`rustc bolo.rs` e depois `./bolo`",
+        "seErrar": "Primeiro você compila o código, depois executa o programa.",
+        "explicacao": "`rustc bolo.rs` criou o programa e `./bolo` executou. É o mesmo caminho do exemplo, com outro nome de arquivo."
+      }
+    },
+    {"tipo": "resumo", "titulo": "No terminal, você escreve um comando, aperta Enter e lê a resposta."}
+  ]
+}

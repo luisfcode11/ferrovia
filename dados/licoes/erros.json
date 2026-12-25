@@ -1,0 +1,196 @@
+{
+  "titulo": "Um erro é uma pista",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "A máquina de lavar que mostra E3",
+      "texto": [
+        "A máquina para e o visor mostra E3. Você olha o manual: E3 quer dizer tampa aberta. Você fecha a tampa e ela volta a funcionar. O código não era uma bronca. Era a informação que faltava.",
+        "O compilador do Rust faz o mesmo, com mais detalhes. Quem programa há anos vê mensagens de erro todos os dias."
+      ],
+      "termos": [
+        {
+          "nome": "Mensagem de erro",
+          "significado": "o texto em que o compilador diz o que não entendeu e em que lugar. As mensagens do Rust são em inglês."
+        },
+        {"nome": "`error`", "significado": "“erro”. Marca o começo da mensagem."},
+        {"nome": "`help`", "significado": "“ajuda”. Marca uma sugestão de conserto."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Três pistas em uma mensagem de verdade",
+      "texto": "Você ainda não precisa entender o código dentro da mensagem. Procure só três coisas: o que houve, onde e qual é a sugestão.",
+      "cena": {
+        "codigo": true,
+        "tituloLinhas": "Mensagem do compilador",
+        "tituloMemoria": "Suas anotações",
+        "mensagemReal": {"arquivo": "idade.rs", "codigo": "fn main() {\n    let idade = 30;\n    println!(\"{idad}\");\n}\n"},
+        "linhas": [
+          "error[E0425]: cannot find value `idad` in this scope",
+          " --> idade.rs:3:16",
+          "  |",
+          "3 |     println!(\"{idad}\");",
+          "  |                ^^^^",
+          "  |",
+          "help: a local variable with a similar name exists",
+          "  |",
+          "3 |     println!(\"{idade}\");"
+        ],
+        "passos": [
+          {
+            "etapa": "Respirar",
+            "texto": "A mensagem parece grande, mas três linhas já resolvem.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": ""},
+              {"id": "onde", "nome": "Onde", "valor": ""},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "O que houve",
+            "linha": 1,
+            "texto": "“cannot find value `idad`” quer dizer “não encontrei nada chamado `idad`”. E0425 é o número desse tipo de erro.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "não achei “idad”"},
+              {"id": "onde", "nome": "Onde", "valor": ""},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Onde",
+            "linha": 2,
+            "texto": "Primeiro vem o nome do arquivo. Depois, `3` é a linha e `16` é a posição dentro da linha.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "não achei “idad”"},
+              {"id": "onde", "nome": "Onde", "valor": "linha 3, posição 16"},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "O trecho",
+            "linha": 5,
+            "texto": "O compilador copia a linha 3 e põe `^^^^` bem embaixo do que ele não entendeu."
+          },
+          {
+            "etapa": "Sugestão",
+            "linha": 7,
+            "texto": "“a similar name exists” quer dizer “existe um nome parecido”. Logo abaixo ele mostra a linha com `idade`. Faltava uma letra.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "não achei “idad”"},
+              {"id": "onde", "nome": "Onde", "valor": "linha 3, posição 16"},
+              {"id": "dica", "nome": "Sugestão", "valor": "usar “idade”"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "prever-saida",
+        "enunciado": "Chegou outra mensagem. Em que linha do arquivo você procuraria o problema?",
+        "codigo": "error: expected `;`, found `println`\n --> oi.rs:2:24",
+        "mensagemReal": {"arquivo": "oi.rs", "codigo": "fn main() {\n    println!(\"Bom dia\")\n    println!(\"Boa noite\");\n}\n"},
+        "rotulo": "Número da linha:",
+        "resposta": "2",
+        "errosComuns": {"24": "24 é a posição dentro da linha. A linha é o primeiro número depois do nome do arquivo."},
+        "seErrar": "Procure a parte `oi.rs:2:24`. Ela segue sempre a mesma ordem: arquivo, linha e posição.",
+        "explicacao": "Em `oi.rs:2:24`, o 2 é a linha e o 24 é a posição dentro dela."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira na mensagem completa",
+      "cena": {
+        "codigo": true,
+        "tituloLinhas": "Mensagem do compilador",
+        "tituloMemoria": "Suas anotações",
+        "mensagemReal": {"arquivo": "oi.rs", "codigo": "fn main() {\n    println!(\"Bom dia\")\n    println!(\"Boa noite\");\n}\n"},
+        "linhas": [
+          "error: expected `;`, found `println`",
+          " --> oi.rs:2:24",
+          "  |",
+          "2 |     println!(\"Bom dia\")",
+          "  |                        ^ help: add `;` here"
+        ],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "São as mesmas três pistas, em outra mensagem.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": ""},
+              {"id": "onde", "nome": "Onde", "valor": ""},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "O que houve",
+            "linha": 1,
+            "texto": "“expected `;`” quer dizer “eu esperava um ponto e vírgula”. Em Rust, ele marca o fim de uma instrução.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "faltou um “;”"},
+              {"id": "onde", "nome": "Onde", "valor": ""},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Onde",
+            "linha": 2,
+            "texto": "Arquivo `oi.rs`, linha 2, posição 24.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "faltou um “;”"},
+              {"id": "onde", "nome": "Onde", "valor": "linha 2, posição 24"},
+              {"id": "dica", "nome": "Sugestão", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Sugestão",
+            "linha": 5,
+            "texto": "“add `;` here” quer dizer “ponha `;` aqui”. O sinal `^` aponta o lugar exato: o fim da linha 2.",
+            "itens": [
+              {"id": "que", "nome": "O que houve", "valor": "faltou um “;”"},
+              {"id": "onde", "nome": "Onde", "valor": "linha 2, posição 24"},
+              {"id": "dica", "nome": "Sugestão", "valor": "pôr “;” no fim"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Você compilou e apareceram 5 erros. Qual é o melhor começo?",
+        "opcoes": [
+          {
+            "texto": "Apagar tudo e escrever de novo",
+            "porque": "Você perderia o que estava certo, e as mensagens já dizem onde mexer."
+          },
+          {"texto": "Consertar o primeiro e compilar outra vez"},
+          {
+            "texto": "Começar pelo último, que está mais perto",
+            "porque": "Os últimos podem ser só consequência do primeiro. Você gastaria tempo com algo que talvez suma sozinho."
+          }
+        ],
+        "correta": 1,
+        "explicacao": "Um único problema pode confundir o compilador e gerar vários avisos. Ao consertar o primeiro, os outros podem desaparecer."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "prever-saida",
+        "enunciado": "Use as pistas: que nome deve entrar no lugar de `totl`?",
+        "codigo": "error[E0425]: cannot find value `totl` in this scope\n --> caixa.rs:3:16\n  |\n3 |     println!(\"{totl}\");\n  |                ^^^^\n  |\nhelp: a local variable with a similar name exists\n  |\n3 |     println!(\"{total}\");",
+        "mensagemReal": {"arquivo": "caixa.rs", "codigo": "fn main() {\n    let total = 45;\n    println!(\"{totl}\");\n}\n"},
+        "rotulo": "Nome certo:",
+        "resposta": "total",
+        "errosComuns": {"totl": "`totl` é o nome que o compilador não encontrou. Compare com a linha mostrada depois de `help`."},
+        "seErrar": "Olhe a linha que vem depois de `help`: ela mostra o código já consertado.",
+        "explicacao": "O compilador achou um nome parecido, `total`, e mostrou a linha com ele. Você consertou um código sem precisar conhecer Rust, só lendo as pistas."
+      }
+    },
+    {"tipo": "resumo", "titulo": "Uma mensagem de erro diz o que houve, onde foi e, muitas vezes, como consertar."}
+  ]
+}

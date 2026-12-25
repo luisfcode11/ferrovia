@@ -1,58 +1,193 @@
 {
   "titulo": "Variáveis",
-  "conclusao": "Você já sabe criar variáveis, permitir que mudem e reaproveitar nomes.",
-  "introducao": [
+  "etapas": [
     {
-      "titulo": "Criar uma variável",
-      "texto": "Use `let` para dar nome a um valor. Para mostrar o valor na tela, escreva o nome entre chaves dentro de `println!`.",
-      "codigo": "fn main() {\n    let idade = 30;\n    println!(\"{idade}\"); // mostra 30\n}"
-    },
-    {
-      "titulo": "Permitir que o valor mude",
-      "texto": "Em Rust, uma variável **não muda de valor** por padrão. Se ela precisa mudar, diga isso com `mut`.",
-      "codigo": "fn main() {\n    let mut nivel = 1;\n    nivel = 2;\n    println!(\"{nivel}\"); // mostra 2\n}"
-    },
-    {
-      "titulo": "Reaproveitar um nome",
-      "texto": "Um novo `let` com o mesmo nome cria **outra variável**, que encobre a anterior. Isso se chama shadowing, e a nova pode até ter outro tipo. Se ela for criada dentro de um bloco `{ }`, só vale até o fim dele.",
-      "codigo": "fn main() {\n    let valor = \"dez\"; // texto\n    let valor = 10;    // número\n    println!(\"{valor}\"); // mostra 10\n}"
-    }
-  ],
-  "perguntas": [
-    {
-      "tipo": "multipla-escolha",
-      "enunciado": "Você precisa de um contador que começa em 0 e depois muda de valor. Qual declaração usar?",
-      "opcoes": [
-        "`let contador = 0;`",
-        "`let mut contador = 0;`",
-        "`mut contador = 0;`",
-        "`var contador = 0;`"
+      "tipo": "situacao",
+      "titulo": "Sua primeira gaveta em Rust",
+      "texto": [
+        "Um jogo precisa lembrar em que nível você está. Na estação 0, chamamos esse lugar com nome de gaveta. Em programação, o nome é variável.",
+        "Agora você vai ver código de verdade. Ele é curto, e cada parte está explicada aqui embaixo."
       ],
-      "correta": 1,
-      "explicacao": "`let` cria a variável e `mut` permite que ela mude. Só com `let`, o valor fica fixo. `mut` não funciona sem `let`, e `var` não existe em Rust."
+      "termos": [
+        {"nome": "Variável", "significado": "um lugar na memória com nome, que guarda um valor."},
+        {
+          "nome": "`fn main() { }`",
+          "significado": "o começo do programa. O computador executa o que está entre as chaves `{` e `}`. Todo programa que você vai ver aqui tem essa parte."
+        },
+        {"nome": "`let`", "significado": "cria uma variável. `let idade = 30;` cria a variável `idade` com o valor 30."},
+        {
+          "nome": "`println!`",
+          "significado": "escreve uma linha na tela. Um nome entre chaves, como em `\"{idade}\"`, é trocado pelo valor da variável."
+        },
+        {"nome": "`;`", "significado": "marca o fim de uma instrução, como o ponto final de uma frase."}
+      ]
     },
     {
-      "tipo": "prever-saida",
-      "enunciado": "O que este programa mostra na tela?",
-      "codigo": "fn main() {\n    let x = 5;\n    let x = x + 1;\n    {\n        let x = x * 2;\n    }\n    println!(\"{x}\");\n}",
-      "resposta": "6",
-      "explicacao": "O segundo `let` cria um novo `x` com valor 6. O `x` de dentro das chaves vale 12, mas deixa de existir quando o bloco termina. No `println!`, vale de novo o `x` de fora: 6."
+      "tipo": "exemplo",
+      "titulo": "Criar uma variável e mostrar o valor",
+      "cena": {
+        "codigo": true,
+        "rust": {"compila": true},
+        "linhas": ["fn main() {", "    let idade = 30;", "    println!(\"{idade}\");", "}"],
+        "passos": [
+          {
+            "etapa": "Começar",
+            "linha": 1,
+            "texto": "O programa começa em `main`. Ainda não há nenhuma variável.",
+            "itens": [],
+            "tela": []
+          },
+          {
+            "etapa": "Criar a variável",
+            "linha": 2,
+            "texto": "`let` cria a variável `idade` com o valor 30. O cadeado mostra que ela é fixa: em Rust, uma variável não muda, a não ser que você peça.",
+            "itens": [{"id": "idade", "nome": "idade", "valor": "30", "selo": "fixa", "cadeado": true}]
+          },
+          {
+            "etapa": "Mostrar o valor",
+            "linha": 3,
+            "texto": "`println!` lê a variável e escreve 30. As aspas e as chaves não aparecem na tela.",
+            "tela": ["30"]
+          },
+          {
+            "etapa": "Terminar",
+            "linha": 4,
+            "texto": "A chave `}` fecha o `main`. O programa acaba e a memória que ele usava é liberada.",
+            "itens": []
+          }
+        ]
+      }
     },
     {
-      "tipo": "compila",
-      "enunciado": "Este programa compila?",
-      "codigo": "fn main() {\n    let pontos = 10;\n    println!(\"{pontos}\");\n    pontos = 20;\n    println!(\"{pontos}\");\n}",
-      "compila": false,
-      "erro": "E0384",
-      "explicacao": "`pontos` foi criada sem `mut`, então não pode receber um segundo valor. O compilador para com o erro **E0384**. Para corrigir, escreva `let mut pontos = 10;`."
+      "tipo": "exemplo",
+      "titulo": "Permitir que o valor mude",
+      "texto": "A palavra `mut` vem de “mutable”, que quer dizer “que pode mudar”. Ela tira o cadeado da variável.",
+      "cena": {
+        "codigo": true,
+        "rust": {"compila": true},
+        "linhas": [
+          "fn main() {",
+          "    let mut nivel = 1;",
+          "    println!(\"{nivel}\");",
+          "    nivel = 2;",
+          "    println!(\"{nivel}\");",
+          "}"
+        ],
+        "passos": [
+          {"etapa": "Começar", "linha": 1, "texto": "O programa começa em `main`.", "itens": [], "tela": []},
+          {
+            "etapa": "Criar com permissão",
+            "linha": 2,
+            "texto": "Com `mut`, a variável `nivel` nasce sem cadeado.",
+            "itens": [{"id": "nivel", "nome": "nivel", "valor": "1", "selo": "pode mudar"}]
+          },
+          {"etapa": "Mostrar o valor", "linha": 3, "texto": "A tela mostra 1.", "tela": ["1"]},
+          {
+            "etapa": "Mudar o valor",
+            "linha": 4,
+            "texto": "Repare que aqui não há `let`: a variável já existe. O 1 sai e o 2 entra.",
+            "itens": [{"id": "nivel", "nome": "nivel", "valor": "2", "selo": "pode mudar"}]
+          },
+          {"etapa": "Mostrar de novo", "linha": 5, "texto": "A mesma instrução agora escreve 2.", "tela": ["1", "2"]},
+          {"etapa": "Terminar", "linha": 6, "texto": "O programa acaba.", "itens": []}
+        ]
+      }
     },
     {
-      "tipo": "lacuna",
-      "enunciado": "Complete para que `espacos` deixe de ser um texto e passe a guardar a quantidade de espaços.",
-      "codigo": "fn main() {\n    let espacos = \"   \";\n    ___ espacos = espacos.len();\n    println!(\"{espacos}\");\n}",
-      "respostas": ["let", "let mut"],
-      "saida": "3",
-      "explicacao": "Um novo `let` cria outra variável com o mesmo nome, e ela pode ter outro tipo: antes texto, agora número. Usar `mut` na primeira linha não resolveria, porque `mut` permite trocar o valor, mas não o tipo."
-    }
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "compila",
+        "enunciado": "Este programa compila?",
+        "codigo": "fn main() {\n    let pontos = 10;\n    println!(\"{pontos}\");\n    pontos = 20;\n    println!(\"{pontos}\");\n}",
+        "compila": false,
+        "erro": "E0384",
+        "seErrar": "Compare a linha 2 com o exemplo do nível: falta uma palavra depois de `let`.",
+        "explicacao": "`pontos` foi criada sem `mut`, então não pode receber um segundo valor. O compilador para com o erro **E0384**. Para corrigir, escreva `let mut pontos = 10;`."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Veja o compilador conferir o código",
+      "cena": {
+        "codigo": true,
+        "rust": {"compila": false, "erro": "E0384"},
+        "tituloMemoria": "Anotações do compilador",
+        "linhas": [
+          "fn main() {",
+          "    let pontos = 10;",
+          "    println!(\"{pontos}\");",
+          "    pontos = 20;",
+          "    println!(\"{pontos}\");",
+          "}"
+        ],
+        "passos": [
+          {
+            "etapa": "Antes de executar",
+            "texto": "O compilador lê o programa inteiro primeiro. Nada é executado ainda.",
+            "itens": [],
+            "tela": []
+          },
+          {
+            "etapa": "Anotar a variável",
+            "linha": 2,
+            "texto": "Ele anota que `pontos` existe e é fixa, porque não tem `mut`.",
+            "itens": [{"id": "pontos", "nome": "pontos", "valor": "10", "selo": "fixa", "cadeado": true}]
+          },
+          {
+            "etapa": "Conferir o uso",
+            "linha": 3,
+            "texto": "Mostrar uma variável fixa é permitido. Ler não muda o valor."
+          },
+          {
+            "etapa": "Achar o problema",
+            "linha": 4,
+            "texto": "Aqui o código tenta trocar o valor de uma variável fixa. O compilador não aceita.",
+            "itens": [
+              {
+                "id": "pontos",
+                "nome": "pontos",
+                "valor": "10",
+                "estado": "recusada",
+                "selo": "mudança recusada",
+                "cadeado": true
+              }
+            ]
+          },
+          {"etapa": "Parar", "texto": "O programa não é criado. A tela fica vazia, e nem o 10 da linha 3 aparece."}
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Você precisa de um contador que começa em 0 e depois muda de valor. Qual declaração usar?",
+        "opcoes": [
+          {
+            "texto": "`let contador = 0;`",
+            "porque": "Isso cria a variável, mas com o cadeado: o valor ficaria sempre em 0."
+          },
+          {"texto": "`let mut contador = 0;`"},
+          {"texto": "`mut contador = 0;`", "porque": "Falta o `let`, que é a palavra que cria a variável."},
+          {"texto": "`var contador = 0;`", "porque": "`var` existe em outras linguagens, mas não em Rust."}
+        ],
+        "correta": 1,
+        "explicacao": "`let` cria a variável e `mut` permite que ela mude. As duas palavras são necessárias, nessa ordem."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "lacuna",
+        "enunciado": "Conserte o programa da previsão para ele mostrar 10 e depois 20.",
+        "codigo": "fn main() {\n    let ___ pontos = 10;\n    println!(\"{pontos}\");\n    pontos = 20;\n    println!(\"{pontos}\");\n}",
+        "respostas": ["mut"],
+        "saida": "10\n20",
+        "errosComuns": {"let": "O `let` já está na linha. Falta a palavra que permite a mudança."},
+        "seErrar": "A palavra que falta é a que tira o cadeado da variável.",
+        "explicacao": "Com `mut`, a linha 4 pode trocar o 10 por 20. O programa compila e mostra os dois valores, um em cada linha."
+      }
+    },
+    {"tipo": "resumo", "titulo": "`let` cria uma variável fixa, e `let mut` cria uma variável que pode mudar."}
   ]
 }

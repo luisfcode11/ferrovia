@@ -1,0 +1,192 @@
+{
+  "titulo": "O que é um programa",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Uma receita que alguém segue ao pé da letra",
+      "texto": [
+        "Imagine explicar como fazer café para alguém que obedece a tudo, na ordem, e nunca adivinha o que você quis dizer. Se você esquecer do pó, a pessoa serve água quente e acha que está certo.",
+        "O computador é assim. Ele não entende a sua intenção. Ele segue as instruções."
+      ],
+      "termos": [
+        {"nome": "Instrução", "significado": "uma ordem pequena e clara, como “ferva a água”."},
+        {
+          "nome": "Programa",
+          "significado": "uma lista de instruções que o computador segue em ordem. Um aplicativo de celular é um programa."
+        },
+        {"nome": "Executar", "significado": "seguir as instruções do programa. Também se diz “rodar”."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Siga a receita, uma instrução por vez",
+      "cena": {
+        "tituloMemoria": "Na cozinha",
+        "linhas": ["Ferva a água.", "Ponha o pó no coador.", "Despeje a água no coador.", "Sirva na xícara."],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "A panela tem água fria. O coador e a xícara estão vazios.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": "água fria"},
+              {"id": "coador", "nome": "Coador", "valor": ""},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Preparar a água",
+            "linha": 1,
+            "texto": "Só a panela muda. As outras instruções esperam a vez.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": "água quente"},
+              {"id": "coador", "nome": "Coador", "valor": ""},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Preparar o coador",
+            "linha": 2,
+            "texto": "O pó entra no coador.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": "água quente"},
+              {"id": "coador", "nome": "Coador", "valor": "pó"},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Juntar os dois",
+            "linha": 3,
+            "texto": "A água passa pelo pó e vira café. Isso só dá certo porque o pó já estava lá.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": ""},
+              {"id": "coador", "nome": "Coador", "valor": "café", "de": "panela"},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Servir",
+            "linha": 4,
+            "texto": "O café vai para a xícara. Acabaram as instruções, então o programa termina.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": ""},
+              {"id": "coador", "nome": "Coador", "valor": "pó usado"},
+              {"id": "xicara", "nome": "Xícara", "valor": "café", "de": "coador"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Alguém trocou a ordem das instruções. O que vai estar na xícara no final?",
+        "linhas": ["Ferva a água.", "Despeje a água no coador.", "Sirva na xícara.", "Ponha o pó no coador."],
+        "opcoes": [
+          {
+            "texto": "Café",
+            "porque": "As instruções são as mesmas, mas o pó só chega ao coador depois que a xícara já foi servida."
+          },
+          {"texto": "Só água quente"},
+          {
+            "texto": "Nada, porque o computador percebe a troca",
+            "porque": "O computador não sabe o que é café. Ele não tem como estranhar a ordem."
+          }
+        ],
+        "correta": 1,
+        "explicacao": "A água passou pelo coador ainda vazio. As mesmas instruções em outra ordem dão outro resultado."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "tituloMemoria": "Na cozinha",
+        "linhas": ["Ferva a água.", "Despeje a água no coador.", "Sirva na xícara.", "Ponha o pó no coador."],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "O começo é igual ao do exemplo.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": "água fria"},
+              {"id": "coador", "nome": "Coador", "valor": ""},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Preparar a água",
+            "linha": 1,
+            "texto": "A água ferve, como antes.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": "água quente"},
+              {"id": "coador", "nome": "Coador", "valor": ""},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Despejar cedo demais",
+            "linha": 2,
+            "texto": "O coador ainda está sem pó, então só passa água.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": ""},
+              {"id": "coador", "nome": "Coador", "valor": "água quente", "de": "panela"},
+              {"id": "xicara", "nome": "Xícara", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Servir",
+            "linha": 3,
+            "texto": "O que está no coador vai para a xícara: água quente.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": ""},
+              {"id": "coador", "nome": "Coador", "valor": ""},
+              {"id": "xicara", "nome": "Xícara", "valor": "água quente", "de": "coador"}
+            ]
+          },
+          {
+            "etapa": "Pôr o pó tarde demais",
+            "linha": 4,
+            "texto": "O pó entra no coador, mas a xícara já foi servida. Nenhuma instrução volta atrás.",
+            "itens": [
+              {"id": "panela", "nome": "Panela", "valor": ""},
+              {"id": "coador", "nome": "Coador", "valor": "pó"},
+              {"id": "xicara", "nome": "Xícara", "valor": "água quente"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "O programa de um caixa começa com total 0. Ele tem duas instruções: 1. Mostre o total. 2. Some os produtos ao total. O que o cliente vê?",
+        "opcoes": [
+          {"texto": "0"},
+          {
+            "texto": "A soma dos produtos",
+            "porque": "A soma só acontece na instrução 2. Quando a instrução 1 mostra o total, ele ainda é 0."
+          },
+          {
+            "texto": "Primeiro 0, depois a soma",
+            "porque": "Só há uma instrução de mostrar, e ela roda uma vez. Depois da soma, nada manda mostrar de novo."
+          }
+        ],
+        "correta": 0,
+        "explicacao": "Mostrar vem antes de somar, então o total ainda é 0 nesse momento. Trocar a ordem das duas instruções resolve."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "ordenar",
+        "enunciado": "Conserte a receita: use as setas para pôr as instruções em uma ordem que faça café.",
+        "itens": ["Ferva a água.", "Despeje a água no coador.", "Sirva na xícara.", "Ponha o pó no coador."],
+        "ordens": [[0, 3, 1, 2], [3, 0, 1, 2]],
+        "seErrar": "Olhe o que cada instrução precisa que já esteja pronto. Despejar a água precisa de água quente e de pó no coador.",
+        "explicacao": "Ferver a água e pôr o pó podem trocar de lugar entre si, porque um não depende do outro. Despejar precisa dos dois prontos, e servir vem por último."
+      }
+    },
+    {"tipo": "resumo", "titulo": "Um programa é uma lista de instruções, e a ordem delas muda o resultado."}
+  ]
+}

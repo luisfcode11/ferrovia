@@ -1,0 +1,213 @@
+{
+  "titulo": "O que é um computador",
+  "etapas": [
+    {
+      "tipo": "situacao",
+      "titulo": "Quem faz a conta na calculadora?",
+      "texto": [
+        "Você abre a calculadora do celular, digita 7 + 5 e vê 12. Parece uma coisa só, mas são quatro: o celular recebeu os números, guardou, fez a conta e mostrou o resultado.",
+        "Todo computador trabalha assim. O celular, o caixa eletrônico e o videogame também são computadores."
+      ],
+      "termos": [
+        {"nome": "Computador", "significado": "máquina que recebe dados, segue instruções e devolve um resultado."},
+        {
+          "nome": "Dado",
+          "significado": "qualquer informação que o computador usa: um número, um texto, uma foto, um som."
+        },
+        {"nome": "Entrada", "significado": "por onde os dados chegam: teclado, câmera, microfone."},
+        {"nome": "Memória", "significado": "onde os dados ficam guardados enquanto são usados."},
+        {"nome": "Processador", "significado": "a peça que segue as instruções e faz as contas."},
+        {"nome": "Saída", "significado": "por onde o resultado aparece: tela, alto-falante, impressora."}
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "titulo": "Veja a conta 7 + 5 por dentro",
+      "cena": {
+        "tituloMemoria": "Dentro do computador",
+        "linhas": ["Receba os dois números.", "Guarde os números na memória.", "Some os números.", "Mostre o resultado."],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "Estas são as quatro partes. Todas estão vazias. Use o botão **Próximo** para seguir uma instrução de cada vez.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": ""},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Receber",
+            "linha": 1,
+            "texto": "Você digita os números. Eles chegam pela entrada.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": "7 e 5"},
+              {"id": "memoria", "nome": "Memória", "valor": ""},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Guardar",
+            "linha": 2,
+            "texto": "Os números vão para a memória. A entrada fica livre para o próximo dado.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "7 e 5", "de": "entrada"},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Calcular",
+            "linha": 3,
+            "texto": "O processador lê os números na memória e soma. Ler não apaga: a memória continua com eles.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "7 e 5"},
+              {"id": "processador", "nome": "Processador", "valor": "7 + 5 = 12", "de": "memoria"},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Mostrar",
+            "linha": 4,
+            "texto": "O resultado vai para a saída, e você vê 12 na tela.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "7 e 5"},
+              {"id": "processador", "nome": "Processador", "valor": "7 + 5 = 12"},
+              {"id": "saida", "nome": "Saída", "valor": "12", "de": "processador"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "previsao",
+      "pergunta": {
+        "tipo": "prever-saida",
+        "enunciado": "O computador vai seguir estas instruções. O que aparece na saída?",
+        "linhas": ["Receba o número 10.", "Guarde o número na memória.", "Some o número com ele mesmo.", "Mostre o resultado."],
+        "rotulo": "Vai aparecer o número:",
+        "resposta": "20",
+        "errosComuns": {
+          "10": "10 é o número que entrou. Antes de mostrar, a terceira instrução ainda faz uma conta com ele.",
+          "100": "100 seria 10 vezes 10. A instrução manda somar, não multiplicar."
+        },
+        "seErrar": "Siga uma instrução de cada vez: entra 10, guarda 10, soma 10 com 10.",
+        "explicacao": "10 somado com 10 dá 20, e a última instrução manda mostrar o resultado da conta."
+      }
+    },
+    {
+      "tipo": "execucao",
+      "titulo": "Confira a sua previsão",
+      "cena": {
+        "tituloMemoria": "Dentro do computador",
+        "linhas": ["Receba o número 10.", "Guarde o número na memória.", "Some o número com ele mesmo.", "Mostre o resultado."],
+        "passos": [
+          {
+            "etapa": "Antes de começar",
+            "texto": "Tudo vazio de novo. Compare cada passo com o que você imaginou.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": ""},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Receber",
+            "linha": 1,
+            "texto": "O número 10 chega pela entrada.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": "10"},
+              {"id": "memoria", "nome": "Memória", "valor": ""},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Guardar",
+            "linha": 2,
+            "texto": "O 10 vai para a memória.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "10", "de": "entrada"},
+              {"id": "processador", "nome": "Processador", "valor": ""},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Calcular",
+            "linha": 3,
+            "texto": "O processador lê o 10 e soma com ele mesmo.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "10"},
+              {"id": "processador", "nome": "Processador", "valor": "10 + 10 = 20", "de": "memoria"},
+              {"id": "saida", "nome": "Saída", "valor": ""}
+            ]
+          },
+          {
+            "etapa": "Mostrar",
+            "linha": 4,
+            "texto": "O resultado da conta vai para a saída.",
+            "itens": [
+              {"id": "entrada", "nome": "Entrada", "valor": ""},
+              {"id": "memoria", "nome": "Memória", "valor": "10"},
+              {"id": "processador", "nome": "Processador", "valor": "10 + 10 = 20"},
+              {"id": "saida", "nome": "Saída", "valor": "20", "de": "processador"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pergunta",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Você tira uma foto. Nesse momento, a câmera do celular faz o papel de qual parte?",
+        "opcoes": [
+          {
+            "texto": "Processador",
+            "porque": "O processador segue instruções e faz contas. A câmera só traz a imagem para dentro."
+          },
+          {"texto": "Entrada"},
+          {
+            "texto": "Saída",
+            "porque": "A saída mostra resultados para você. A foto aparece depois na tela, que é a saída."
+          }
+        ],
+        "correta": 1,
+        "explicacao": "A câmera leva um dado, a imagem, de fora para dentro do computador. É isso que define uma entrada."
+      }
+    },
+    {
+      "tipo": "mudanca",
+      "pergunta": {
+        "tipo": "multipla-escolha",
+        "enunciado": "Agora queremos receber 10 e mostrar 5. Que mudança resolve?",
+        "linhas": ["Receba o número 10.", "Guarde o número na memória.", "Some o número com ele mesmo.", "Mostre o resultado."],
+        "opcoes": [
+          {
+            "texto": "Trocar a 4 por “Mostre o resultado 5 vezes”",
+            "porque": "Isso repetiria o 20 na tela cinco vezes. A conta continuaria a mesma."
+          },
+          {
+            "texto": "Trocar a 2 por “Apague o número”",
+            "porque": "Sem o número guardado, o processador não teria com o que fazer a conta."
+          },
+          {"texto": "Trocar a 3 por “Divida o número por 2”"}
+        ],
+        "correta": 2,
+        "explicacao": "A instrução 3 é a que faz a conta. 10 dividido por 2 dá 5, e o resto continua igual."
+      }
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Um computador recebe dados, guarda na memória, segue instruções com eles e mostra o resultado."
+    }
+  ]
+}

@@ -1,9 +1,21 @@
 {
   "unidades": [
     {
+      "titulo": "Antes do código",
+      "resumo": "O que são computador, programa, memória, compilador, terminal e erro. Ainda sem programar.",
+      "licoes": [
+        {"id": "computador", "titulo": "O que é um computador"},
+        {"id": "programa", "titulo": "O que é um programa"},
+        {"id": "memoria", "titulo": "Como a memória guarda valores"},
+        {"id": "compilador", "titulo": "O que é um compilador"},
+        {"id": "terminal", "titulo": "Conversar com o computador pelo terminal"},
+        {"id": "erros", "titulo": "Um erro é uma pista"}
+      ]
+    },
+    {
       "titulo": "Variáveis e tipos",
       "resumo": "Guardar valores, decidir quais podem mudar e conhecer os tipos básicos.",
-      "licoes": [{ "id": "variaveis", "titulo": "Variáveis" }]
+      "licoes": [{"id": "variaveis", "titulo": "Variáveis"}, {"id": "sombreamento", "titulo": "Reaproveitar um nome"}]
     },
     {
       "titulo": "Funções e decisões",
@@ -25,11 +37,7 @@
       "resumo": "Trabalhar com Vec, String e HashMap, e percorrer dados com closures.",
       "licoes": []
     },
-    {
-      "titulo": "Tratamento de erros",
-      "resumo": "Option, Result e o operador ? no lugar de exceções.",
-      "licoes": []
-    },
+    {"titulo": "Tratamento de erros", "resumo": "Option, Result e o operador ? no lugar de exceções.", "licoes": []},
     {
       "titulo": "Genéricos, traits e lifetimes",
       "resumo": "Escrever código que serve para vários tipos, com garantias do compilador.",
