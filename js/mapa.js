@@ -3,9 +3,16 @@ import { el, svg } from "./dom.js";
 import { acender } from "./efeitos.js";
 import { animar } from "./movimento.js";
 
-function estacao(unidade, indice, feitas) {
+function linhaDaLicao(licao, feita, aqui) {
+  const marca = feita ? "✓ Feita" : aqui ? "Você está aqui" : null;
+  return el("li", {},
+    el("a", { href: `#/licao/${licao.id}`, class: aqui && !feita ? "aqui" : null, "aria-current": aqui && !feita ? "location" : null },
+      licao.titulo, marca ? el("span", { class: "marca-licao" }, marca) : null));
+}
+
+function estacao(unidade, indice, { feitas, posicao }) {
   const aberta = unidade.licoes.length > 0;
-  const acesa = unidade.licoes.some((l) => feitas.has(l.id));
+  const acesa = unidade.licoes.some((l) => feitas.includes(l.id));
   return el("li", { class: `estacao ${aberta ? "aberta" : "em-obras"} ${acesa ? "acesa" : ""}` },
     el("span", { class: "marcador", "aria-hidden": "true" }, String(indice)),
     el("div", { class: "placa" },
@@ -13,8 +20,7 @@ function estacao(unidade, indice, feitas) {
       el("p", {}, unidade.resumo),
       aberta
         ? el("ol", { class: "licoes" }, unidade.licoes.map((licao) =>
-            el("li", {}, el("a", { href: `#/licao/${licao.id}` }, licao.titulo,
-              feitas.has(licao.id) ? el("span", { class: "feita" }, "✓ Feita") : null))))
+            linhaDaLicao(licao, feitas.includes(licao.id), licao.id === posicao)))
         : el("p", { class: "estado" }, "Em construção")));
 }
 
@@ -50,17 +56,25 @@ function animarEntrada(lista, trilho) {
   });
 }
 
-/** `feitas`: ids das lições concluídas. `recente`: número da estação que acabou de avançar. */
-export function mostrarMapa(principal, unidades, feitas, recente) {
+/** `progresso`: { feitas, posicao }. `recente`: número da estação que acabou de avançar. */
+export function mostrarMapa(principal, unidades, progresso, recente) {
   document.title = "Mapa | Ferrovia";
-  const lista = el("ol", { class: "linha", start: "0" }, unidades.map((u, i) => estacao(u, i, feitas)));
+  const licoes = unidades.flatMap((u) => u.licoes);
+  const total = licoes.filter((l) => progresso.feitas.includes(l.id)).length;
+  const atual = licoes.find((l) => l.id === progresso.posicao && !progresso.feitas.includes(l.id));
+  const lista = el("ol", { class: "linha", start: "0" }, unidades.map((u, i) => estacao(u, i, progresso)));
   const trilho = svg("svg", { class: "trilho", "aria-hidden": "true" });
 
   principal.replaceChildren(
     el("div", { class: "mapa" },
       el("h1", { tabindex: "-1" }, "Mapa da linha"),
       el("p", { class: "abertura" }, "Cada estação é uma unidade. Se você nunca programou, comece pela estação 0."),
-      feitas.size ? el("p", { class: "aviso-visita" }, "As lições feitas ficam marcadas até você fechar ou recarregar o site.") : null,
+      total || atual
+        ? el("div", { class: "resumo-progresso" },
+            atual ? el("a", { class: "botao", href: `#/licao/${atual.id}` }, `Continuar: ${atual.titulo}`) : null,
+            el("p", {}, `${total} de ${licoes.length} lições feitas`))
+        : null,
+      el("p", { class: "link-progresso" }, el("a", { href: "#/progresso" }, "Exportar, importar ou apagar o progresso")),
       el("div", { class: "percurso" }, trilho, lista)));
 
   // Redesenha quando a tela muda de tamanho ou a fonte termina de carregar.

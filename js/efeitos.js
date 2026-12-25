@@ -3,7 +3,7 @@ import { el } from "./dom.js";
 import { animar, TEMPO } from "./movimento.js";
 import { tocar } from "./som.js";
 
-const CLICAVEIS = ".botao, .botao-tema, .botao-som, .entrada, .licoes a, .opcao, .mover, .marca, .link-mapa, .coluna a, .inicio a";
+const CLICAVEIS = ".botao, .botao-tema, .botao-som, .entrada, .licoes a, .opcao, .mover, .marca, .link-mapa, main a";
 const ultimoToque = new WeakMap();
 
 function reagirAoToque(evento) {

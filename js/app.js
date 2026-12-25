@@ -5,6 +5,8 @@ import { mostrarDiagnostico, mostrarInicio } from "./inicio.js";
 import { mostrarMapa } from "./mapa.js";
 import { mostrarLicao } from "./licao.js";
 import { trocarTela } from "./movimento.js";
+import { mostrarProgresso } from "./pagina-progresso.js";
+import { abrirLicao, concluirLicao, lerProgresso } from "./progresso.js";
 import { iniciarSom } from "./som.js";
 
 const DADOS = new URL("../dados/", import.meta.url);
@@ -12,8 +14,6 @@ const principal = document.getElementById("conteudo");
 const cache = new Map();
 let navegacao = 0;
 
-// Lições concluídas nesta visita. Ainda não são salvas no navegador.
-const feitas = new Set();
 let recente = null; // estação que avançou desde a última vez que o mapa apareceu
 
 /** Lê um JSON uma vez só por visita. Se falhar, a próxima tentativa busca de novo. */
@@ -42,10 +42,11 @@ function mostrarProblema(titulo, texto) {
 
 /** Marca a lição como feita e devolve a situação da estação dela. */
 function concluir(id, unidades) {
-  feitas.add(id);
+  concluirLicao(id, unidades.flatMap((u) => u.licoes.map((l) => l.id)));
+  const { feitas } = lerProgresso();
   recente = unidades.findIndex((u) => u.licoes.some((l) => l.id === id));
   const { titulo, licoes } = unidades[recente];
-  return { numero: recente, titulo, total: licoes.length, feitas: licoes.filter((l) => feitas.has(l.id)).length };
+  return { numero: recente, titulo, total: licoes.length, feitas: licoes.filter((l) => feitas.includes(l.id)).length };
 }
 
 async function navegar({ primeira = false } = {}) {
@@ -65,18 +66,25 @@ async function navegar({ primeira = false } = {}) {
     if (atual !== navegacao) return; // a pessoa já foi para outra tela
 
     // Adianta a lição mais provável, para o próximo toque abrir na hora.
+    const salva = licoes.find((l) => l.id === lerProgresso().posicao);
     const seguinte = licoes[posicao + 1];
-    if (seguinte) lerLicao(seguinte.id).catch(() => {});
+    const provavel = posicao < 0 ? (salva ?? seguinte) : seguinte;
+    if (provavel) lerLicao(provavel.id).catch(() => {});
 
-    if (licao)
-      mostrar = () => mostrarLicao(principal, licao, { proxima: seguinte, aoConcluir: () => concluir(licoes[posicao].id, unidades) });
-    else if (rota === "") mostrar = () => mostrarInicio(principal, licoes[0]);
+    if (licao) {
+      const { id } = licoes[posicao];
+      mostrar = () => {
+        abrirLicao(id);
+        mostrarLicao(principal, licao, { proxima: seguinte, aoConcluir: () => concluir(id, unidades) });
+      };
+    } else if (rota === "") mostrar = () => mostrarInicio(principal, licoes, lerProgresso());
     else if (rota === "mapa") {
       mostrar = () => {
-        mostrarMapa(principal, unidades, feitas, recente);
+        mostrarMapa(principal, unidades, lerProgresso(), recente);
         recente = null;
       };
     } else if (rota === "diagnostico") mostrar = () => mostrarDiagnostico(principal, licoes[0]);
+    else if (rota === "progresso") mostrar = () => mostrarProgresso(principal, licoes.map((l) => l.id));
     else mostrar = () => mostrarProblema("Página não encontrada", "Este endereço não leva a nenhuma lição.");
   } catch (erro) {
     if (atual !== navegacao) return;

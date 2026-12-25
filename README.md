@@ -57,6 +57,10 @@ Todas têm `tipo`, `enunciado` e `explicacao`. As que não são de múltipla esc
 
 O teste não avalia se um texto está claro nem se a opção marcada como certa é mesmo a certa na múltipla escolha. Confira isso você.
 
+## Progresso
+
+Fica em `localStorage`, na chave `ferrovia:progresso`: `{ "versao": 1, "feitas": ["computador"], "posicao": "programa" }`. As regras estão em `js/progresso.js` e o teste delas roda com `node --test testes/verificar-progresso.mjs`. Se você mudar o `id` de uma lição publicada, quem já a fez perde a marca.
+
 ## Animações e sons
 
 - `js/movimento.js`: durações, troca de tela e respeito a `prefers-reduced-motion`. Toda animação passa pela função `animar`.

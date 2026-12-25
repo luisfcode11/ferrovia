@@ -169,7 +169,7 @@ export function mostrarLicao(principal, licao, { proxima, aoConcluir }) {
       el("div", { class: "chegada acesa" },
         el("span", { class: "marcador", "aria-hidden": "true" }, String(estacao.numero)),
         el("p", {}, el("strong", {}, `Estação ${estacao.numero}: ${estacao.titulo}`),
-          el("br"), `${estacao.feitas} de ${estacao.total} lições feitas nesta visita`)),
+          el("br"), `${estacao.feitas} de ${estacao.total} lições feitas`)),
     ], [
       proxima
         ? el("a", { class: "botao", href: `#/licao/${proxima.id}` }, `Próxima lição: ${proxima.titulo}`)

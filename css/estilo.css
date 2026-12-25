@@ -149,6 +149,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 
 /* ---------- Tela inicial ---------- */
 .inicio { max-width: 48rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.inicio p + p { margin-top: 0.75rem; }
 .inicio .abertura { max-width: 36rem; margin-bottom: 2rem; }
 .entrada {
   display: grid;
@@ -203,8 +204,10 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 .aberta .marcador, .acesa .marcador { border-color: var(--laranja); }
 .acesa .marcador { background: var(--laranja); color: var(--sobre-laranja); }
 .anel { position: absolute; inset: -4px; border: 4px solid var(--laranja); border-radius: 50%; }
-.feita { flex: none; }
-.aviso-visita { margin-top: 0.75rem; color: var(--texto-suave); }
+.marca-licao { flex: none; }
+.licoes .aqui { flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0; background: var(--laranja); color: var(--sobre-laranja); }
+.resumo-progresso { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+.link-progresso { margin-top: 0.75rem; }
 .chegada { display: flex; align-items: center; gap: 1rem; }
 .chegada .marcador { flex: none; }
 .placa { min-width: 0; padding-top: 0.6rem; }
@@ -441,6 +444,16 @@ form > * + * { margin-top: 1.25rem; }
 }
 .entrada-terminal .campo::placeholder { color: #b9b5aa; opacity: 1; }
 .terminal .campo:focus-visible { outline-color: #d97757; }
+
+/* ---------- Página do progresso ---------- */
+.opcao-progresso { max-width: 40rem; padding-top: 1.5rem; border-top: 1px solid var(--dormente); }
+.opcao-progresso p { margin: 0.35rem 0 0.9rem; }
+.coluna > .aviso { font-weight: 700; scroll-margin: 1.5rem; }
+.coluna > .aviso:empty { margin-top: 0; }
+.confirmacao { padding: 1rem 1.25rem; border: 2px solid var(--texto); border-radius: 6px; }
+.confirmacao p { margin-top: 0; font-weight: 700; }
+.botao:disabled { border: 2px dashed var(--borda); background: none; color: var(--texto-suave); cursor: default; }
+[hidden] { display: none !important; }
 
 /* ---------- Som, respostas e trocas de tela ---------- */
 .botao-som { display: flex; align-items: center; gap: 0.5rem; }
