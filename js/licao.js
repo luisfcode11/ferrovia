@@ -1,6 +1,8 @@
 // Conduz uma lição: mostra as etapas do JSON uma por vez e corrige as respostas.
 import { el, formatar, paragrafos } from "./dom.js";
+import { comemorar, reagirAResposta } from "./efeitos.js";
 import { tipos } from "./exercicios.js";
+import { animar, TEMPO, trocarTela } from "./movimento.js";
 import { criarVisualizador } from "./visualizador.js";
 
 const NOMES = {
@@ -36,11 +38,16 @@ function preencherRetorno(caixa, exercicio, dados, resposta, { previsao = false 
   return certo;
 }
 
-export function mostrarLicao(principal, licao, proxima) {
+/**
+ * `proxima` é a lição seguinte, se houver. `aoConcluir` registra a lição como feita
+ * e devolve a estação: { numero, titulo, feitas, total }.
+ */
+export function mostrarLicao(principal, licao, { proxima, aoConcluir }) {
   const { etapas } = licao;
   const total = etapas.filter((e) => e.pergunta).length;
   let acertos = new Map(); // número da etapa -> acertou?
   let previsao = null;
+  let atual = 0;
   document.title = `${licao.titulo} | Ferrovia`;
 
   function tela(indice, conteudo, acoes) {
@@ -50,7 +57,7 @@ export function mostrarLicao(principal, licao, proxima) {
         el("a", { class: "voltar", href: "#/mapa" }, "Sair para o mapa"),
         el("p", { class: "contagem" }, `${licao.titulo}: parte ${indice + 1} de ${etapas.length}`),
         el("div", { class: "andamento", "aria-hidden": "true" },
-          etapas.map((_, i) => el("span", { class: i <= indice ? "feito" : "" }))),
+          etapas.map((_, i) => el("span", {}, i <= indice ? el("i") : null))),
         el("p", { class: "nome-etapa" }, NOMES[etapa.tipo]),
         el("h1", { class: etapa.tipo === "situacao" ? "" : "enunciado", tabindex: "-1" },
           formatar(etapa.titulo ?? etapa.pergunta.enunciado)),
@@ -60,7 +67,22 @@ export function mostrarLicao(principal, licao, proxima) {
           indice > 0 ? botao("Parte anterior", () => ir(indice - 1), "secundario") : null)));
   }
 
-  function ir(indice, { focar = true } = {}) {
+  function ir(indice) {
+    const sentido = indice < atual ? -1 : 1;
+    trocarTela(() => {
+      if (indice === atual) return; // dois toques rápidos no mesmo botão
+      montar(indice);
+      scrollTo(0, 0);
+      principal.querySelector("h1").focus({ preventScroll: true });
+      if (sentido < 0) return;
+      const trechos = principal.querySelectorAll(".andamento i");
+      if (etapas[indice].tipo === "resumo") comemorar(trechos, principal.querySelector(".marcador"));
+      else animar(trechos[indice], [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: TEMPO.estadoLongo });
+    }, sentido);
+  }
+
+  function montar(indice) {
+    atual = indice;
     const etapa = etapas[indice];
     if (etapa.tipo === "previsao" || etapa.tipo === "pergunta" || etapa.tipo === "mudanca") perguntar(indice);
     else if (etapa.tipo === "exemplo" || etapa.tipo === "execucao") demonstrar(indice);
@@ -76,8 +98,6 @@ export function mostrarLicao(principal, licao, proxima) {
           : null,
       ], botao("Continuar", () => ir(indice + 1)));
     }
-    scrollTo(0, 0);
-    if (focar) principal.querySelector("h1").focus({ preventScroll: true });
   }
 
   function demonstrar(indice) {
@@ -88,8 +108,10 @@ export function mostrarLicao(principal, licao, proxima) {
       if (continuar.textContent === "Continuar") return;
       continuar.textContent = "Continuar";
       continuar.classList.remove("secundario");
-      if (etapa.tipo === "execucao" && previsao)
-        preencherRetorno(retorno, previsao.exercicio, previsao.dados, previsao.resposta, { previsao: true });
+      if (etapa.tipo === "execucao" && previsao) {
+        const certo = preencherRetorno(retorno, previsao.exercicio, previsao.dados, previsao.resposta, { previsao: true });
+        reagirAResposta(certo, retorno, retorno);
+      }
     });
     tela(indice, [...(etapa.texto ? paragrafos(etapa.texto) : []), visualizador, retorno], continuar);
   }
@@ -122,7 +144,11 @@ export function mostrarLicao(principal, licao, proxima) {
     }, exercicio.corpo, el("div", { class: "acoes" }, responder, desistir));
 
     function corrigir(resposta) {
-      acertos.set(indice, preencherRetorno(retorno, exercicio, dados, resposta));
+      const certo = preencherRetorno(retorno, exercicio, dados, resposta);
+      acertos.set(indice, certo);
+      const alvo = formulario.querySelector(".opcao:has(:checked), .terminal, .ordenar, .campo");
+      if (certo) alvo.classList.add("resposta-certa");
+      reagirAResposta(certo, alvo, retorno);
       formulario.querySelectorAll("input, button").forEach((campo) => (campo.disabled = true));
       responder.parentElement.remove();
       const continuar = botao("Continuar", () => ir(indice + 1));
@@ -135,10 +161,15 @@ export function mostrarLicao(principal, licao, proxima) {
   }
 
   function resumir(indice) {
+    const estacao = aoConcluir();
     const certas = [...acertos.values()].filter(Boolean).length;
     tela(indice, [
       el("p", {}, `Você acertou ${certas} de ${total}. `,
         certas === total ? "" : "Errar faz parte: refaça a lição quando quiser."),
+      el("div", { class: "chegada acesa" },
+        el("span", { class: "marcador", "aria-hidden": "true" }, String(estacao.numero)),
+        el("p", {}, el("strong", {}, `Estação ${estacao.numero}: ${estacao.titulo}`),
+          el("br"), `${estacao.feitas} de ${estacao.total} lições feitas nesta visita`)),
     ], [
       proxima
         ? el("a", { class: "botao", href: `#/licao/${proxima.id}` }, `Próxima lição: ${proxima.titulo}`)
@@ -150,5 +181,5 @@ export function mostrarLicao(principal, licao, proxima) {
     ]);
   }
 
-  ir(0, { focar: false });
+  montar(0);
 }

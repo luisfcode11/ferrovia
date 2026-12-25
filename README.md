@@ -57,6 +57,14 @@ Todas têm `tipo`, `enunciado` e `explicacao`. As que não são de múltipla esc
 
 O teste não avalia se um texto está claro nem se a opção marcada como certa é mesmo a certa na múltipla escolha. Confira isso você.
 
+## Animações e sons
+
+- `js/movimento.js`: durações, troca de tela e respeito a `prefers-reduced-motion`. Toda animação passa pela função `animar`.
+- `js/efeitos.js`: toque, acerto, erro, estação acendendo e confete.
+- `js/som.js`: os sons são notas geradas na hora, sem arquivos. Para mudar um som, edite a lista `SONS`; o volume geral é `VOLUME`.
+
+Regras: nada em laço, e nenhum som como única forma de informar algo.
+
 ## Créditos
 
 A ordem das lições (prever, executar, investigar, modificar) é inspirada no método PRIMM, de Sue Sentance, Jane Waite e Maria Kallia. Textos, desenhos e exemplos foram feitos para este site; nenhum material de terceiros foi copiado. As mensagens de erro mostradas são do compilador `rustc`.

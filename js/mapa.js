@@ -1,16 +1,20 @@
 // Mapa da trilha: uma linha de trem com uma estação por unidade.
 import { el, svg } from "./dom.js";
+import { acender } from "./efeitos.js";
+import { animar } from "./movimento.js";
 
-function estacao(unidade, indice) {
+function estacao(unidade, indice, feitas) {
   const aberta = unidade.licoes.length > 0;
-  return el("li", { class: `estacao ${aberta ? "aberta" : "em-obras"}` },
+  const acesa = unidade.licoes.some((l) => feitas.has(l.id));
+  return el("li", { class: `estacao ${aberta ? "aberta" : "em-obras"} ${acesa ? "acesa" : ""}` },
     el("span", { class: "marcador", "aria-hidden": "true" }, String(indice)),
     el("div", { class: "placa" },
       el("h2", {}, unidade.titulo),
       el("p", {}, unidade.resumo),
       aberta
         ? el("ol", { class: "licoes" }, unidade.licoes.map((licao) =>
-            el("li", {}, el("a", { href: `#/licao/${licao.id}` }, licao.titulo))))
+            el("li", {}, el("a", { href: `#/licao/${licao.id}` }, licao.titulo,
+              feitas.has(licao.id) ? el("span", { class: "feita" }, "✓ Feita") : null))))
         : el("p", { class: "estado" }, "Em construção")));
 }
 
@@ -35,17 +39,37 @@ function desenharTrilho(lista, trilho) {
     ...["dormentes", "leito", "vao"].map((classe) => svg("path", { class: classe, d: caminho })));
 }
 
-export function mostrarMapa(principal, unidades) {
+/** As estações entram uma após a outra. Os links funcionam desde o primeiro instante. */
+function animarEntrada(lista, trilho) {
+  animar(trilho, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 480 });
+  [...lista.children].forEach((item, i) => {
+    const delay = i * 35;
+    // O marcador só muda de escala: o centro dele, que guia o trilho, fica no lugar.
+    animar(item.querySelector(".marcador"), [{ transform: "scale(0.4)" }, { transform: "none" }], { delay });
+    animar(item.querySelector(".placa"), [{ opacity: 0, transform: "translateX(16px)" }, { opacity: 1, transform: "none" }], { delay });
+  });
+}
+
+/** `feitas`: ids das lições concluídas. `recente`: número da estação que acabou de avançar. */
+export function mostrarMapa(principal, unidades, feitas, recente) {
   document.title = "Mapa | Ferrovia";
-  const lista = el("ol", { class: "linha", start: "0" }, unidades.map(estacao));
+  const lista = el("ol", { class: "linha", start: "0" }, unidades.map((u, i) => estacao(u, i, feitas)));
   const trilho = svg("svg", { class: "trilho", "aria-hidden": "true" });
 
   principal.replaceChildren(
     el("div", { class: "mapa" },
       el("h1", { tabindex: "-1" }, "Mapa da linha"),
       el("p", { class: "abertura" }, "Cada estação é uma unidade. Se você nunca programou, comece pela estação 0."),
+      feitas.size ? el("p", { class: "aviso-visita" }, "As lições feitas ficam marcadas até você fechar ou recarregar o site.") : null,
       el("div", { class: "percurso" }, trilho, lista)));
 
   // Redesenha quando a tela muda de tamanho ou a fonte termina de carregar.
   new ResizeObserver(() => lista.isConnected && desenharTrilho(lista, trilho)).observe(lista);
+
+  animarEntrada(lista, trilho);
+  if (recente != null) {
+    const marcador = lista.children[recente].querySelector(".marcador");
+    if (marcador.getBoundingClientRect().bottom > innerHeight) marcador.scrollIntoView({ block: "center" });
+    acender(marcador, recente * 35 + 200);
+  }
 }

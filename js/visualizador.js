@@ -2,7 +2,8 @@
 // Os dados vêm da "cena" no JSON da lição. Cada passo descreve o estado completo,
 // e o visualizador compara com o passo anterior para saber o que animar.
 import { el, formatar, svg } from "./dom.js";
-import { animar, rolar } from "./movimento.js";
+import { animar, rolar, TEMPO } from "./movimento.js";
+import { tocar } from "./som.js";
 
 const ALTURA = 60; // altura de cada gaveta
 const PASSO = 72; // distância entre o topo de uma gaveta e o da próxima
@@ -103,22 +104,23 @@ export function criarVisualizador(cena, aoTerminar) {
       if (origem >= 0) {
         // O valor viaja de uma gaveta para a outra.
         animar(d.valor, [{ transform: `translateY(${(origem - i) * PASSO}px)` }, { transform: "none" }],
-          { duration: 800, easing: "ease-in-out" });
+          { duration: TEMPO.estadoLongo, easing: "ease-in-out" });
       } else if (anterior && trocou) {
         // O valor antigo sai antes de o novo entrar: a gaveta nunca guarda os dois.
         const antigo = svg("text", { class: `valor ${anterior.valor ? "" : "vazio"}`, x: 14, y: 47 }, anterior.valor || "vazio");
-        const saida = animar(antigo, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(60px)" }],
-          { duration: 300, fill: "both" });
+        const saida = animar(antigo, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(40px)" }],
+          { duration: 90, fill: "both" });
         if (saida) {
           d.valor.before(antigo);
           saida.onfinish = () => antigo.remove();
         }
-        animar(d.valor, [{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], { delay: 300 });
+        animar(d.valor, [{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }],
+          { duration: 150, delay: 90 });
       }
 
       if (item.estado === "recusada" && anterior?.estado !== "recusada") {
         for (const no of [d.caixa, d.conteudo])
-          animar(no, [0, -5, 5, -5, 5, 0].map((x) => ({ transform: `translateX(${x}px)` })));
+          animar(no, [0, -5, 5, -5, 5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: TEMPO.estadoLongo });
       }
     });
   }
@@ -148,7 +150,7 @@ export function criarVisualizador(cena, aoTerminar) {
       linhas[passo.linha - 1].prepend(barra);
       if (yAntes !== null) {
         const distancia = yAntes - barra.getBoundingClientRect().top;
-        if (distancia) animar(barra, [{ transform: `translateY(${distancia}px)` }, { transform: "none" }], { duration: 250 });
+        if (distancia) animar(barra, [{ transform: `translateY(${distancia}px)` }, { transform: "none" }]);
       }
     } else barra.remove();
 
@@ -185,7 +187,10 @@ export function criarVisualizador(cena, aoTerminar) {
   }
 
   const ir = (indice) => {
-    if (indice >= 0 && indice < passos.length && indice !== atual) mostrar(indice, atual);
+    if (indice >= 0 && indice < passos.length && indice !== atual) {
+      tocar("passo", indice);
+      mostrar(indice, atual);
+    }
   };
   // aria-disabled em vez de disabled: o botão não perde o foco do teclado no último passo.
   const botao = (nome, classe, acao) => el("button", { type: "button", class: `botao ${classe}`, onclick: acao }, nome);

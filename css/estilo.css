@@ -105,7 +105,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   text-decoration: none;
 }
 .link-mapa { padding: 0.6rem 0; }
-.botao-tema {
+.botao-tema, .botao-som {
   min-height: 2.75rem;
   padding: 0.25rem 0.9rem;
   border: 1px solid var(--borda);
@@ -117,7 +117,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   white-space: nowrap;
   cursor: pointer;
 }
-.botao-tema:hover { background: var(--superficie); }
+.botao-tema:hover, .botao-som:hover { background: var(--superficie); }
 
 /* ---------- Botões ---------- */
 .botao {
@@ -136,7 +136,8 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   cursor: pointer;
 }
 @media (hover: hover) { .botao:hover { text-decoration: underline; } }
-.botao:active { transform: translateY(1px); }
+.botao:active { background: color-mix(in srgb, var(--botao) 82%, var(--texto)); }
+.botao.secundario:active, .botao-tema:active, .botao-som:active, .mover:active, .entrada:not(.principal):active { background: var(--superficie); }
 .botao.secundario { border-color: var(--borda); background: none; color: var(--texto); }
 .botao[aria-disabled="true"] {
   border: 2px dashed var(--borda);
@@ -188,6 +189,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 .estacao:nth-child(4n + 3) { --recuo: 2rem; }
 
 .marcador {
+  position: relative;
   display: grid;
   place-items: center;
   width: 3rem;
@@ -198,7 +200,13 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
   font-weight: 800;
   line-height: 1;
 }
-.aberta .marcador { border-color: var(--laranja); background: var(--laranja); color: var(--sobre-laranja); }
+.aberta .marcador, .acesa .marcador { border-color: var(--laranja); }
+.acesa .marcador { background: var(--laranja); color: var(--sobre-laranja); }
+.anel { position: absolute; inset: -4px; border: 4px solid var(--laranja); border-radius: 50%; }
+.feita { flex: none; }
+.aviso-visita { margin-top: 0.75rem; color: var(--texto-suave); }
+.chegada { display: flex; align-items: center; gap: 1rem; }
+.chegada .marcador { flex: none; }
 .placa { min-width: 0; padding-top: 0.6rem; }
 .placa p { margin-top: 0.35rem; }
 .em-obras .placa p { color: var(--texto-suave); }
@@ -211,7 +219,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 }
 .licoes { margin: 0.9rem 0 0; padding: 0; list-style: none; }
 .licoes li { border-top: 1px solid rgb(255 255 255 / 0.35); }
-.licoes a { display: block; padding: 0.65rem 0.5rem; color: inherit; font-weight: 600; }
+.licoes a { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0.5rem; color: inherit; font-weight: 600; }
 .licoes a:hover, .licoes a:focus-visible { background: var(--laranja); color: var(--sobre-laranja); }
 .licoes a:focus-visible { outline-color: var(--sobre-ferrugem); outline-offset: 0; }
 
@@ -248,7 +256,7 @@ h1:focus, main:focus { outline: none; } /* recebem foco só por código */
 .andamento { display: flex; gap: 4px; }
 .coluna > .andamento { margin-top: 0.5rem; }
 .andamento span { flex: 1; height: 8px; background: var(--dormente); }
-.andamento .feito { background: var(--destaque); }
+.andamento i { display: block; height: 100%; background: var(--destaque); transform-origin: left; }
 .enunciado { font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
 
 form > * + * { margin-top: 1.25rem; }
@@ -433,6 +441,57 @@ form > * + * { margin-top: 1.25rem; }
 }
 .entrada-terminal .campo::placeholder { color: #b9b5aa; opacity: 1; }
 .terminal .campo:focus-visible { outline-color: #d97757; }
+
+/* ---------- Som, respostas e trocas de tela ---------- */
+.botao-som { display: flex; align-items: center; gap: 0.5rem; }
+.botao-som svg { width: 1.5rem; height: 1.5rem; }
+.botao-som path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.botao-som .caixa-som { fill: currentColor; stroke-linejoin: round; }
+.botao-som:not(.desligado) .mudo, .botao-som.desligado .ondas { display: none; }
+@media (max-width: 40rem) {
+  .topo { gap: 0.6rem; }
+  .botao-som { min-width: 2.75rem; padding: 0.25rem 0.55rem; }
+  /* Só o ícone aparece, mas leitores de tela continuam lendo o texto. */
+  .botao-som { position: relative; }
+  .botao-som .texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Na tela mais estreita não cabe tudo; todas as páginas já têm outro link para o mapa. */
+@media (max-width: 24rem) { .link-mapa { display: none; } }
+
+.botao, .opcao, .entrada, .campo, .mover, .botao-tema, .botao-som, .licoes a {
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.opcao.resposta-certa, .campo.resposta-certa, .terminal.resposta-certa {
+  border-color: var(--certo);
+  background: color-mix(in srgb, var(--certo) 16%, var(--fundo));
+}
+.terminal.resposta-certa { background: #1f1e1d; outline: 3px solid var(--certo); }
+.ordenar.resposta-certa li { border-color: var(--certo); background: color-mix(in srgb, var(--certo) 16%, var(--fundo)); }
+.retorno.certo { background: color-mix(in srgb, var(--certo) 10%, var(--fundo)); }
+
+.confete { position: fixed; z-index: 2; width: 0; height: 0; pointer-events: none; }
+.papel { position: absolute; width: 7px; height: 11px; border-radius: 1px; background: var(--laranja); }
+.papel.cor-1 { background: var(--ferrugem); }
+.papel.cor-2 { background: var(--certo); }
+.papel.cor-3 { background: var(--borda); }
+
+/* Troca de tela: 280 ms no total. O topo fica parado. */
+.topo { view-transition-name: topo; }
+::view-transition-group(*) { animation-duration: 280ms; }
+::view-transition-old(root) { animation: sair 110ms ease-in both; }
+::view-transition-new(root) { animation: entrar 280ms cubic-bezier(.2,.7,.3,1) both; }
+:root[data-sentido="voltar"]::view-transition-old(root) { animation-name: sair-voltando; }
+:root[data-sentido="voltar"]::view-transition-new(root) { animation-name: entrar-voltando; }
+@keyframes sair { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes entrar { from { opacity: 0; transform: translateX(32px); } }
+@keyframes sair-voltando { to { opacity: 0; transform: translateX(24px); } }
+@keyframes entrar-voltando { from { opacity: 0; transform: translateX(-32px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
 
 /* Sem ligaduras: em código, --> e != devem aparecer como são digitados.
    Fica no fim porque o atalho "font" das regras acima desfaz esta configuração. */
